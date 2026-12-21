@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleBidTools — Interactive Local Service Quote Calculator Demo</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="SimpleBidTools — Interactive Local Service Quote Calculator Demo">
+<meta property="og:description" content="Try the SimpleBidTools pricing and quote calculator live: pick a trade, add services, and see an instant quote and profit margin.">
+<meta property="og:type" content="website">
+<meta name="description" content="SimpleBidTools — Interactive Local Service Quote Calculator Demo. Try it live before you buy.">
+<style>
+  /* ============================================================
+     CUSTOMIZE: change these colors and your business details below.
+     ============================================================ */
+  :root {
+    --brand: #1f6f5c;
+    --brand-dark: #155243;
+    --brand-soft: #e8f3ef;
+    --ink: #17211e;
+    --muted: #5d6b66;
+    --line: #dde5e2;
+    --bg: #f5f7f6;
+    --card: #ffffff;
+    --danger: #b42318;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 56px; }
+  header.top { text-align: center; margin-bottom: 28px; }
+  header.top .brand { font-weight: 700; font-size: 15px; letter-spacing: .02em; color: var(--brand); margin-bottom: 6px; }
+  header.top h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; }
+  header.top p { margin: 0; color: var(--muted); }
+  .trades { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; }
+  .trades button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 15px; cursor: pointer; transition: all .15s; }
+  .trades button:hover { border-color: var(--brand); }
+  .trades button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .card h2 { margin: 0 0 16px; font-size: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+  legend { font-weight: 600; font-size: 14px; margin-bottom: 10px; padding: 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); }
+  label.f span { display: block; margin-bottom: 4px; }
+  input[type=text], input[type=number], select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--ink); background: #fff; }
+  input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .addon { display: grid; grid-template-columns: auto 1fr 110px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .addon:last-child { border-bottom: 0; }
+  .addon input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--brand); cursor: pointer; }
+  .addon .name { font-size: 15px; cursor: pointer; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .quote-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .quote-head .biz { font-weight: 600; }
+  .quote-meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  table.items { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.items td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.items td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  table.items tr.sum td { font-weight: 600; }
+  table.items tr.total td { font-size: 20px; font-weight: 700; border-bottom: 0; padding-top: 12px; color: var(--brand-dark); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-dark); }
+  .btn.ghost { background: var(--brand-soft); color: var(--brand-dark); }
+  .copied { font-size: 13px; color: var(--brand-dark); align-self: center; }
+  .quote-card { position: sticky; top: 20px; }
+  details.owner { margin-top: 20px; }
+  details.owner summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  details.owner .card { margin-top: 12px; }
+  .owner-note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .metric { background: var(--brand-soft); border-radius: 12px; padding: 14px; }
+  .metric .k { font-size: 13px; color: var(--muted); }
+  .metric .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .metric.neg .v { color: var(--danger); }
+  footer.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .quote-card { position: static; }
+  }
+  @media (max-width: 480px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .addon { grid-template-columns: auto 1fr 90px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .no-print, .inputs-col, details.owner, header.top .trades { display: none !important; }
+    .layout { grid-template-columns: 1fr; }
+    .card { box-shadow: none; border: 0; }
+  }
+  /* ===== DEMO: sticky top banner ===== */
+  .demo-bar { position: sticky; top: 0; z-index: 50; background: #0F172A; color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); }
+  .demo-bar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .demo-bar .demo-label { font-weight: 600; font-size: 15px; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+  .demo-bar .demo-dot { width: 9px; height: 9px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 4px rgba(16,185,129,.22); flex: none; }
+  .demo-cta { display: inline-block; background: #10B981; color: #04231a; font-weight: 700; font-size: 14px; text-decoration: none; padding: 9px 16px; border-radius: 10px; white-space: nowrap; transition: background .15s; }
+  .demo-cta:hover { background: #34d399; }
+  .demo-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .quote-card { top: 84px; }
+  .demo-biz { grid-column: 1 / -1; }
+  input[readonly] { background: #f1f4f3; color: var(--muted); cursor: not-allowed; }
+  /* ===== DEMO: unlock modal ===== */
+  .demo-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15,23,42,.6); }
+  .demo-modal[hidden] { display: none; }
+  .demo-dialog { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 28px 24px 22px; box-shadow: 0 20px 50px rgba(15,23,42,.35); text-align: center; }
+  .demo-dialog .lock-icon { width: 48px; height: 48px; border-radius: 50%; background: #ecfdf5; color: #047857; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px; }
+  .demo-dialog p { margin: 0 0 18px; font-size: 17px; font-weight: 600; line-height: 1.45; color: #0F172A; }
+  .demo-dialog .demo-actions { display: flex; flex-direction: column; gap: 10px; }
+  .demo-dialog .demo-cta { padding: 12px 16px; font-size: 15px; }
+  .demo-close { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .demo-close:hover { background: var(--bg); }
+  @media (max-width: 560px) {
+    .demo-bar-inner { justify-content: center; text-align: center; padding: 9px 14px; }
+    .demo-bar .demo-label { font-size: 13.5px; }
+    .quote-card { top: auto; }
+  }
+  @media print {
+    .demo-bar, .demo-modal { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar" role="region" aria-label="Demo notice">
+  <div class="demo-bar-inner">
+    <div class="demo-label"><span class="demo-dot" aria-hidden="true"></span>Live Interactive Demo · SimpleBidTools Quote Calculator</div>
+    <a class="demo-cta" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get the Full Version — $24</a>
+  </div>
+</div>
+<div class="wrap">
+  <header class="top">
+    <!-- CUSTOMIZE: your headline -->
+    <div class="brand">SimpleBidTools</div>
+    <h1 id="pageTitle">Get an Instant Quote</h1>
+    <p>Choose your service, add options, and see your price right away.</p>
+    <div class="trades" id="tradeButtons" role="group" aria-label="Service type"></div>
+  </header>
+
+  <div class="layout">
+    <div class="card inputs-col">
+      <h2>Your details</h2>
+
+      <fieldset>
+        <div class="grid2">
+          <label class="f demo-biz"><span>Business name</span><input type="text" id="business" value="Demo Business (Custom in Full Version)" readonly aria-readonly="true" title="Your own business name is available in the full version"></label>
+          <label class="f"><span>Customer name (optional)</span><input type="text" id="customer" placeholder="Customer"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pricing</legend>
+        <div class="grid2">
+          <label class="f"><span>Base fee ($)</span><input type="number" id="base" min="0" step="0.01"></label>
+          <label class="f"><span>Travel / trip fee ($)</span><input type="number" id="travel" min="0" step="0.01"></label>
+        </div>
+        <div style="height:12px"></div>
+        <label class="f"><span>Unit label</span><input type="text" id="unit"></label>
+        <div style="height:12px"></div>
+        <div class="grid2">
+          <label class="f"><span>Rate per unit ($)</span><input type="number" id="rate" min="0" step="0.01"></label>
+          <label class="f"><span>Quantity</span><input type="number" id="qty" min="0" step="0.5"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Add-on services</legend>
+        <div id="addons"></div>
+        <p class="hint">Tick the add-ons you want. Prices can be edited.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Schedule &amp; tax</legend>
+        <div class="grid2">
+          <label class="f"><span>Service frequency</span>
+            <select id="freq">
+              <option value="once">One-time (0% off)</option>
+              <option value="monthly">Monthly (5% off)</option>
+              <option value="biweekly">Biweekly (10% off)</option>
+              <option value="weekly">Weekly (15% off)</option>
+            </select>
+          </label>
+          <label class="f"><span>Tax rate (%)</span><input type="number" id="tax" min="0" step="0.01"></label>
+        </div>
+        <p class="hint">Recurring discounts apply to services, not the travel fee.</p>
+      </fieldset>
+    </div>
+
+    <div class="card quote-card" id="quoteCard">
+      <div class="quote-head">
+        <h2>Your quote</h2>
+        <span class="biz" id="qBiz"></span>
+      </div>
+      <div class="quote-meta" id="qMeta"></div>
+      <table class="items" id="qTable"><tbody></tbody></table>
+      <div class="actions no-print">
+        <button class="btn primary" id="copyBtn" type="button">Copy Quote</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / Save PDF</button>
+        <span class="copied" id="copyMsg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <details class="owner no-print" id="ownerView">
+    <summary>Owner Margin View (private, not shown on the printed quote)</summary>
+    <div class="card">
+      <p class="owner-note">Estimate what this job earns after labor and supplies. Customers never see this.</p>
+      <div class="grid2">
+        <label class="f"><span>Estimated labor hours</span><input type="number" id="hours" min="0" step="0.25"></label>
+        <label class="f"><span>Hourly labor cost ($)</span><input type="number" id="labor" min="0" step="0.01"></label>
+        <label class="f"><span>Supply cost ($)</span><input type="number" id="supplies" min="0" step="0.01"></label>
+      </div>
+      <div class="metrics">
+        <div class="metric" id="mProfitBox"><div class="k">Net profit</div><div class="v" id="mProfit"></div></div>
+        <div class="metric" id="mMarginBox"><div class="k">Profit margin</div><div class="v" id="mMargin"></div></div>
+      </div>
+      <table class="items" style="margin-top:12px"><tbody id="mBreakdown"></tbody></table>
+    </div>
+  </details>
+
+  <footer class="foot">Quotes are estimates and may change if the job differs from what was described.<br>Powered by SimpleBidTools · Support: <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a></footer>
+</div>
+
+<div class="demo-modal" id="demoModal" hidden>
+  <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalText">
+    <div class="lock-icon" aria-hidden="true">&#128274;</div>
+    <p id="demoModalText">Unlock Copy Quote, Print/PDF export, and your own business branding — $24 one-time (no monthly fees)</p>
+    <div class="demo-actions">
+      <a class="demo-cta" id="demoModalBuy" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get the Full Version — $24</a>
+      <button class="demo-close" id="demoModalClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CUSTOMIZE: edit the trade presets below. Add or remove trades
+   and add-ons freely; the page builds itself from this list.
+   ============================================================ */
+var PRESETS = {
+  cleaning: {
+    label: "House Cleaning", unit: "bedrooms", base: 60, rate: 25, qty: 3, travel: 0, tax: 0,
+    addons: [ { name: "Inside fridge", price: 30 }, { name: "Inside oven", price: 30 }, { name: "Interior windows", price: 40 }, { name: "Laundry (per load)", price: 15 } ],
+    hours: 3, labor: 20, supplies: 8
+  },
+  lawn: {
+    label: "Lawn Care", unit: "1,000 sq ft of lawn", base: 25, rate: 6, qty: 5, travel: 0, tax: 0,
+    addons: [ { name: "Edging", price: 15 }, { name: "Leaf cleanup", price: 45 }, { name: "Hedge trimming", price: 35 }, { name: "Fertilizer application", price: 50 } ],
+    hours: 1.5, labor: 22, supplies: 5
+  },
+  detailing: {
+    label: "Mobile Detailing", unit: "vehicle size units (1 = sedan, 2 = SUV, 3 = truck/van)", base: 40, rate: 90, qty: 1, travel: 15, tax: 0,
+    addons: [ { name: "Pet hair removal", price: 40 }, { name: "Clay bar & wax", price: 60 }, { name: "Engine bay cleaning", price: 35 }, { name: "Headlight restoration", price: 50 } ],
+    hours: 3, labor: 25, supplies: 20
+  },
+  handyman: {
+    label: "Handyman", unit: "hours of labor", base: 50, rate: 65, qty: 2, travel: 20, tax: 0,
+    addons: [ { name: "TV wall mounting", price: 45 }, { name: "Furniture assembly", price: 40 }, { name: "Drywall patch", price: 35 }, { name: "Materials pickup trip", price: 25 } ],
+    hours: 2.5, labor: 30, supplies: 15
+  }
+};
+
+var DISCOUNTS = { once: 0, monthly: 0.05, biweekly: 0.10, weekly: 0.15 };
+var FREQ_LABEL = { once: "one-time", monthly: "monthly", biweekly: "biweekly", weekly: "weekly" };
+var currentTrade = "cleaning";
+var addons = [];
+
+function $(id) { return document.getElementById(id); }
+function num(id) { var n = parseFloat($(id).value); return isFinite(n) && n > 0 ? n : 0; }
+function money(n) { return n.toLocaleString("en-US", { style: "currency", currency: "USD" }); }
+function pct(n) { return (n * 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%"; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+function buildTradeButtons() {
+  var box = $("tradeButtons");
+  box.innerHTML = "";
+  Object.keys(PRESETS).forEach(function (key) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = PRESETS[key].label;
+    b.setAttribute("data-trade", key);
+    b.setAttribute("aria-pressed", key === currentTrade ? "true" : "false");
+    b.addEventListener("click", function () { loadPreset(key); });
+    box.appendChild(b);
+  });
+}
+
+function renderAddons() {
+  var box = $("addons");
+  box.innerHTML = "";
+  addons.forEach(function (a, i) {
+    var row = document.createElement("div");
+    row.className = "addon";
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.id = "addon" + i; cb.checked = a.on;
+    cb.addEventListener("change", function () { addons[i].on = cb.checked; calc(); });
+    var lab = document.createElement("label");
+    lab.className = "name"; lab.htmlFor = "addon" + i; lab.textContent = a.name;
+    var pr = document.createElement("input");
+    pr.type = "number"; pr.min = "0"; pr.step = "0.01"; pr.value = a.price;
+    pr.setAttribute("aria-label", a.name + " price");
+    pr.addEventListener("input", function () { var n = parseFloat(pr.value); addons[i].price = isFinite(n) && n > 0 ? n : 0; calc(); });
+    row.appendChild(cb); row.appendChild(lab); row.appendChild(pr);
+    box.appendChild(row);
+  });
+}
+
+function loadPreset(key) {
+  var p = PRESETS[key];
+  currentTrade = key;
+  $("base").value = p.base; $("rate").value = p.rate; $("qty").value = p.qty;
+  $("unit").value = p.unit; $("travel").value = p.travel; $("tax").value = p.tax;
+  $("hours").value = p.hours; $("labor").value = p.labor; $("supplies").value = p.supplies;
+  addons = p.addons.map(function (a) { return { name: a.name, price: a.price, on: false }; });
+  var btns = $("tradeButtons").querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-trade") === key ? "true" : "false");
+  renderAddons();
+  calc();
+}
+
+var lastQuoteText = "";
+
+function calc() {
+  var base = num("base"), rate = num("rate"), qty = num("qty"), travel = num("travel"), tax = num("tax");
+  var unit = $("unit").value.trim() || "units";
+  var freq = $("freq").value;
+  var unitTotal = rate * qty;
+  var chosen = addons.filter(function (a) { return a.on; });
+  var addonsTotal = chosen.reduce(function (s, a) { return s + a.price; }, 0);
+  var services = base + unitTotal + addonsTotal;
+  var discount = services * DISCOUNTS[freq];
+  var subtotal = services + travel;
+  var afterDiscount = subtotal - discount;
+  var taxAmt = afterDiscount * tax / 100;
+  var total = afterDiscount + taxAmt;
+
+  var biz = $("business").value.trim() || "Your Business Name";
+  var cust = $("customer").value.trim();
+  $("qBiz").textContent = biz;
+  $("qMeta").textContent = (cust ? "Prepared for " + cust + " · " : "") + PRESETS[currentTrade].label + " · " + FREQ_LABEL[freq];
+
+  var rows = [];
+  var text = [];
+  function add(label, amount, cls) { rows.push({ label: label, amount: amount, cls: cls || "" }); }
+
+  add("Base fee", money(base));
+  if (qty > 0) add(qty + " × " + unit + " @ " + money(rate), money(unitTotal));
+  chosen.forEach(function (a) { add(a.name, money(a.price)); });
+  if (travel > 0) add("Travel / trip fee", money(travel));
+  add("Subtotal", money(subtotal), "sum");
+  if (discount > 0) add("Recurring discount (" + FREQ_LABEL[freq] + ", " + pct(DISCOUNTS[freq]) + ")", "-" + money(discount));
+  if (taxAmt > 0) add("Tax (" + pct(tax / 100) + ")", money(taxAmt));
+  add("Total", money(total), "total");
+
+  $("qTable").querySelector("tbody").innerHTML = rows.map(function (r) {
+    return '<tr class="' + r.cls + '"><td>' + esc(r.label) + "</td><td>" + esc(r.amount) + "</td></tr>";
+  }).join("");
+
+  text.push("Quote from " + biz);
+  if (cust) text.push("Prepared for " + cust);
+  text.push("Service: " + PRESETS[currentTrade].label + " (" + FREQ_LABEL[freq] + ")");
+  text.push("");
+  rows.forEach(function (r) {
+    if (r.label === "Subtotal") text.push("");
+    text.push(r.label + ": " + r.amount);
+  });
+  text.push("");
+  text.push("This quote is an estimate and may change if the job differs from what was described.");
+  lastQuoteText = text.join("\n");
+
+  // Owner margin
+  var laborCost = num("hours") * num("labor");
+  var supplies = num("supplies");
+  var profit = afterDiscount - laborCost - supplies;
+  var margin = afterDiscount > 0 ? profit / afterDiscount : 0;
+  $("mProfit").textContent = money(profit);
+  $("mMargin").textContent = pct(margin);
+  $("mProfitBox").className = "metric" + (profit < 0 ? " neg" : "");
+  $("mMarginBox").className = "metric" + (profit < 0 ? " neg" : "");
+  $("mBreakdown").innerHTML =
+    "<tr><td>Revenue before tax</td><td>" + money(afterDiscount) + "</td></tr>" +
+    "<tr><td>Labor (" + num("hours") + " h × " + money(num("labor")) + ")</td><td>-" + money(laborCost) + "</td></tr>" +
+    "<tr><td>Supplies</td><td>-" + money(supplies) + "</td></tr>" +
+    '<tr class="sum"><td>Net profit</td><td>' + money(profit) + "</td></tr>";
+}
+
+/* DEMO: Copy Quote and Print / Save PDF are locked; show the unlock modal instead. */
+var demoModalOpener = null;
+function openDemoModal(e) {
+  demoModalOpener = e && e.currentTarget ? e.currentTarget : null;
+  $("demoModal").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("demoModalBuy").focus();
+}
+function closeDemoModal() {
+  $("demoModal").hidden = true;
+  document.body.style.overflow = "";
+  if (demoModalOpener) demoModalOpener.focus();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  buildTradeButtons();
+  ["business", "customer", "base", "rate", "qty", "unit", "travel", "tax", "freq", "hours", "labor", "supplies"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+  $("copyBtn").addEventListener("click", openDemoModal);
+  $("printBtn").addEventListener("click", openDemoModal);
+  $("demoModalClose").addEventListener("click", closeDemoModal);
+  $("demoModal").addEventListener("click", function (e) { if (e.target === $("demoModal")) closeDemoModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("demoModal").hidden) closeDemoModal(); });
+  loadPreset("cleaning");
+});
+</script>
+</body>
+</html>
