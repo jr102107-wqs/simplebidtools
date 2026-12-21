@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SimpleBidTools — Interactive Local Service Quote Calculator Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Cg fill='%230F172A' opacity='.85'%3E%3Crect x='21' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='37' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='43' width='14' height='5' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="SimpleBidTools — Interactive Local Service Quote Calculator Demo">
 <meta property="og:description" content="Try the SimpleBidTools pricing and quote calculator live: pick a trade, add services, and see an instant quote and profit margin.">
@@ -99,6 +100,16 @@
   .demo-cta { display: inline-block; background: #10B981; color: #04231a; font-weight: 700; font-size: 14px; text-decoration: none; padding: 9px 16px; border-radius: 10px; white-space: nowrap; transition: background .15s; }
   .demo-cta:hover { background: #34d399; }
   .demo-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .demo-bar-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .demo-pro-link { color: #a7f3d0; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .demo-pro-link:hover { color: #fff; text-decoration: underline; }
+  .btn.share-preview { background: #10B981; color: #04231a; font-weight: 700; }
+  .btn.share-preview:hover { background: #34d399; }
+  .demo-dialog ul { text-align: left; margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: #334155; }
+  .demo-dialog li { display: flex; gap: 9px; align-items: flex-start; }
+  .demo-dialog li::before { content: "✓"; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #10B981; color: #04231a; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .demo-dialog .demo-pro-link { color: #047857; }
+  .demo-dialog .fine { margin: 12px 0 0; font-size: 12.5px; font-weight: 400; color: var(--muted); }
   .quote-card { top: 84px; }
   .demo-biz { grid-column: 1 / -1; }
   input[readonly] { background: #f1f4f3; color: var(--muted); cursor: not-allowed; }
@@ -125,8 +136,11 @@
 <body>
 <div class="demo-bar" role="region" aria-label="Demo notice">
   <div class="demo-bar-inner">
-    <div class="demo-label"><span class="demo-dot" aria-hidden="true"></span>Live Interactive Demo · SimpleBidTools Quote Calculator</div>
-    <a class="demo-cta" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get the Full Version — $24</a>
+    <div class="demo-label"><span class="demo-dot" aria-hidden="true"></span>Interactive Demo</div>
+    <div class="demo-bar-actions">
+      <a class="demo-cta" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get Instant Web App Access — $24</a>
+      <a class="demo-pro-link" href="./app.html">Already bought? Open Pro App →</a>
+    </div>
   </div>
 </div>
 <div class="wrap">
@@ -195,6 +209,7 @@
       <div class="quote-meta" id="qMeta"></div>
       <table class="items" id="qTable"><tbody></tbody></table>
       <div class="actions no-print">
+        <button class="btn share-preview" id="shareBtn" type="button" title="Available in the Pro web app">Share Quote Link</button>
         <button class="btn primary" id="copyBtn" type="button">Copy Quote</button>
         <button class="btn ghost" id="printBtn" type="button">Print / Save PDF</button>
         <span class="copied" id="copyMsg" aria-live="polite"></span>
@@ -225,9 +240,16 @@
 <div class="demo-modal" id="demoModal" hidden>
   <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalText">
     <div class="lock-icon" aria-hidden="true">&#128274;</div>
-    <p id="demoModalText">Unlock Copy Quote, Print/PDF export, and your own business branding — $24 one-time (no monthly fees)</p>
+    <p id="demoModalText">Unlock the SimpleBidTools Pro web app — $24 one-time (no monthly fees)</p>
+    <ul>
+      <li>Instant browser access on your phone or computer — no downloading or unzipping</li>
+      <li>Shareable quote links your customers can open with one tap</li>
+      <li>Your business name, contact info, and rates saved automatically</li>
+      <li>Copy Quote, Print / Save PDF, and your own business branding</li>
+    </ul>
     <div class="demo-actions">
-      <a class="demo-cta" id="demoModalBuy" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get the Full Version — $24</a>
+      <a class="demo-cta" id="demoModalBuy" href="https://simplebidtools.gumroad.com/l/quote-calculator" target="_blank" rel="noopener">Get Instant Web App Access — $24</a>
+      <a class="demo-pro-link" href="./app.html">Already bought? Open Pro App →</a>
       <button class="demo-close" id="demoModalClose" type="button">Close</button>
     </div>
   </div>
@@ -406,6 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $(id).addEventListener("change", calc);
   });
   $("copyBtn").addEventListener("click", openDemoModal);
+  $("shareBtn").addEventListener("click", openDemoModal);
   $("printBtn").addEventListener("click", openDemoModal);
   $("demoModalClose").addEventListener("click", closeDemoModal);
   $("demoModal").addEventListener("click", function (e) { if (e.target === $("demoModal")) closeDemoModal(); });
