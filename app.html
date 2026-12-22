@@ -54,6 +54,9 @@
   .trades button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 15px; cursor: pointer; transition: all .15s; }
   .trades button:hover { border-color: var(--brand); }
   .trades button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  /* 10 trade presets: neat centered 5 + 5 grid on desktop, clean wrapping rows on phones */
+  @media (min-width: 900px) { .trades { max-width: 820px; margin-left: auto; margin-right: auto; } }
+  @media (max-width: 420px) { .trades { gap: 7px; } .trades button { padding: 8px 12px; font-size: 14px; } }
   .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; align-items: start; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
   .card h2 { margin: 0 0 16px; font-size: 18px; }
@@ -337,6 +340,36 @@ var PRESETS = {
     label: "Handyman", unit: "hours of labor", base: 50, rate: 65, qty: 2, travel: 20, tax: 0,
     addons: [ { name: "TV wall mounting", price: 45 }, { name: "Furniture assembly", price: 40 }, { name: "Drywall patch", price: 35 }, { name: "Materials pickup trip", price: 25 } ],
     hours: 2.5, labor: 30, supplies: 15
+  },
+  pressure: {
+    label: "Pressure Washing", unit: "100 sq ft", base: 75, rate: 25, qty: 5, travel: 0, tax: 0,
+    addons: [ { name: "Gutter brightening", price: 65 }, { name: "Oil & rust stain treatment", price: 45 }, { name: "Concrete sealer coat", price: 120 }, { name: "Soft wash siding", price: 150 } ],
+    hours: 2.5, labor: 25, supplies: 15
+  },
+  windows: {
+    label: "Window Cleaning", unit: "windows", base: 50, rate: 8, qty: 15, travel: 0, tax: 0,
+    addons: [ { name: "Screen cleaning", price: 35 }, { name: "Tracks & sills detail", price: 40 }, { name: "Hard-water spot removal", price: 55 }, { name: "Second-story ladder fee", price: 45 } ],
+    hours: 2, labor: 25, supplies: 8
+  },
+  junk: {
+    label: "Junk Removal", unit: "quarter truck loads", base: 95, rate: 95, qty: 2, travel: 0, tax: 0,
+    addons: [ { name: "Heavy appliance / fridge", price: 45 }, { name: "Stairs / basement carry", price: 40 }, { name: "Mattress / box spring", price: 35 }, { name: "Same-day priority pickup", price: 50 } ],
+    hours: 2, labor: 30, supplies: 70
+  },
+  painting: {
+    label: "Interior Painting", unit: "rooms", base: 125, rate: 275, qty: 2, travel: 0, tax: 0,
+    addons: [ { name: "Ceiling coat", price: 120 }, { name: "Baseboards & trim", price: 95 }, { name: "Drywall patching & prime", price: 85 }, { name: "Accent wall / second color", price: 75 } ],
+    hours: 8, labor: 30, supplies: 70
+  },
+  carpet: {
+    label: "Carpet & Upholstery Cleaning", unit: "rooms", base: 45, rate: 45, qty: 3, travel: 0, tax: 0,
+    addons: [ { name: "Staircase (per flight)", price: 40 }, { name: "Pet odor & enzyme treatment", price: 55 }, { name: "Stain guard protectant", price: 45 }, { name: "Sofa / sectional upholstery", price: 95 } ],
+    hours: 2.5, labor: 22, supplies: 12
+  },
+  pool: {
+    label: "Pool Service", unit: "visits", base: 55, rate: 65, qty: 1, travel: 0, tax: 0,
+    addons: [ { name: "Filter deep clean", price: 95 }, { name: "Green-to-clean algae shock", price: 175 }, { name: "Tile line brushing", price: 45 }, { name: "Salt cell acid wash", price: 65 } ],
+    hours: 1.5, labor: 25, supplies: 12
   }
 };
 
