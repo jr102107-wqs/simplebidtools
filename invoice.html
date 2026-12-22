@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimpleBidTools Pro · Simple Invoice &amp; Receipt Maker</title>
+<meta name="description" content="Create branded invoices and PAID receipts with Venmo, Zelle, Cash App, and shareable customer receipt links.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimpleBidTools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Cg fill='%230F172A' opacity='.85'%3E%3Crect x='21' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='37' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='43' width='14' height='5' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0F172A; --navy-2: #1E293B;
+    --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5; --emerald-ink: #047857;
+    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC; --card: #FFFFFF;
+    --danger: #DC2626; --radius: 16px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 10px 26px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  .app-bar { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); padding-top: env(safe-area-inset-top); }
+  .app-bar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.01em; color: #fff; text-decoration: none; min-width: 0; }
+  .app-brand svg { flex: none; }
+  .app-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6EE7B7; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pro-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .pin-btn { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E2E8F0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .pin-btn:hover { background: rgba(255,255,255,.1); }
+
+  .preview-banner { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 8px 16px; font-size: 13px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .preview-banner button, .preview-banner a { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none; cursor: pointer; }
+  .preview-banner button { background: var(--navy); color: #fff; border: 0; }
+  .preview-banner a { background: var(--emerald); color: #fff; }
+
+  /* Unlock Gate */
+  .gate-wrap { max-width: 480px; margin: 40px auto; padding: 0 18px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px; box-shadow: var(--shadow); }
+  .gate-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--emerald-soft); color: var(--emerald-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .gate-card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--muted); }
+  .gate-msg { font-size: 13.5px; min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+  .gate-msg.err { color: var(--danger); }
+  .gate-msg.ok { color: var(--emerald-ink); }
+  .gate-links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .gate-links a { color: var(--emerald-ink); font-weight: 600; text-decoration: none; }
+  .gate-links a:hover { text-decoration: underline; }
+  .gate-trust { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+  .gate-trust a { color: var(--navy); font-weight: 600; }
+
+  /* Main Workspace */
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 22px 18px 56px; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; color: var(--navy); }
+  .page-head p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #334155; }
+  label.f + label.f { margin-top: 10px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; font: inherit; font-size: 14.5px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); transition: border-color .15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+  textarea { resize: vertical; min-height: 64px; }
+
+  /* Status Toggle */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #F1F5F9; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+  .seg button { border: 0; background: transparent; padding: 9px 12px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all .15s; }
+  .seg button.active { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(15,23,42,.1); }
+  .seg button.active.paid { background: var(--emerald); color: #fff; }
+
+  /* Line items */
+  .items-list { display: flex; flex-direction: column; gap: 8px; }
+  .item-row { display: grid; grid-template-columns: 1fr 68px 94px 34px; gap: 8px; align-items: center; }
+  .item-head { display: grid; grid-template-columns: 1fr 68px 94px 34px; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; padding: 0 2px; }
+  .del-btn { width: 34px; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: #94A3B8; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .del-btn:hover { color: var(--danger); border-color: #FECACA; background: #FEF2F2; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 14.5px; padding: 11px 16px; border-radius: 11px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; transition: all .15s; width: 100%; }
+  .btn-primary { background: var(--emerald); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,.25); }
+  .btn-primary:hover { background: var(--emerald-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-2); }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .btn-ghost:hover { background: #F8FAFC; border-color: #CBD5E1; }
+  .btn-sm { padding: 7px 12px; font-size: 13px; width: auto; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .actions .full { grid-column: 1 / -1; }
+  .toast { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--emerald-ink); min-height: 20px; text-align: center; }
+
+  /* Live Invoice Preview */
+  .preview-sticky { position: sticky; top: 68px; }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+  .doc-head { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .doc-biz { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .doc-contact { font-size: 13px; color: #CBD5E1; margin-top: 3px; }
+  .doc-badge { text-align: right; flex: none; }
+  .doc-type { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #34D399; }
+  .doc-num { font-size: 16px; font-weight: 800; margin-top: 2px; }
+  .doc-body { padding: 20px 24px 24px; position: relative; }
+  .paid-stamp {
+    position: absolute; top: 14px; right: 20px; border: 3px solid #10B981; color: #047857; background: rgba(236,253,245,.94);
+    font-size: 16px; font-weight: 900; letter-spacing: .14em; padding: 4px 12px; border-radius: 8px; transform: rotate(-7deg); pointer-events: none;
+  }
+  .doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .doc-meta b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+  .doc-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+  .doc-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 0 8px; border-bottom: 1.5px solid var(--line); }
+  .doc-table th:last-child, .doc-table td:last-child { text-align: right; }
+  .doc-table td { padding: 9px 0; border-bottom: 1px dashed var(--line); color: #334155; vertical-align: top; }
+  .doc-table td:first-child { font-weight: 600; color: var(--ink); padding-right: 10px; }
+  .doc-totals { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .doc-tot-row { display: flex; justify-content: space-between; color: #475569; }
+  .doc-tot-row.grand { margin-top: 6px; padding-top: 10px; border-top: 2px solid var(--navy); font-size: 19px; font-weight: 900; color: var(--navy); }
+  .doc-tot-row.grand span:last-child { color: var(--emerald-ink); }
+  .pay-box { margin-top: 16px; background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px; }
+  .pay-box strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--navy); margin-bottom: 6px; }
+  .pay-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pay-chip { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+  .doc-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; width: 100%; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+  .modal h3 { margin: 0 0 8px; font-size: 18px; color: var(--navy); }
+  .modal p { margin: 0 0 12px; font-size: 14px; color: #475569; }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    .preview-sticky { position: static; }
+  }
+  @media (max-width: 520px) {
+    .app-bar-inner { padding: 9px 12px; }
+    .app-brand span { font-size: 14.5px; }
+    .pin-btn { padding: 4px 8px; font-size: 11.5px; }
+    .row2, .row3 { grid-template-columns: 1fr; }
+    .item-row { grid-template-columns: 1fr 56px 82px 32px; gap: 6px; }
+    .item-head { grid-template-columns: 1fr 56px 82px 32px; gap: 6px; }
+    .actions { grid-template-columns: 1fr; }
+    .doc-head, .doc-body { padding: 16px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .app-bar, .preview-banner, .page-head, .editor-col, .actions, .toast, .modal-bg { display: none !important; }
+    .wrap { padding: 0; max-width: 100%; }
+    .grid { display: block; }
+    .doc { border: 0; box-shadow: none; border-radius: 0; }
+    .doc-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .paid-stamp { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="app-brand" href="./suite.html">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10B981"/><rect x="17" y="10" width="30" height="44" rx="5" fill="#0F172A"/><rect x="21" y="15" width="22" height="8" rx="2" fill="#34D399"/><circle cx="40" cy="41" r="6" fill="#10B981"/><path d="M37.5 41l1.8 1.8 3.2-3.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimpleBidTools</span>
+    </a>
+    <div class="app-right">
+      <span class="pro-badge"><i></i>Pro</span>
+      <button class="pin-btn" id="pinBtn" type="button">Pin to Home Screen</button>
+    </div>
+  </div>
+</header>
+
+<div class="preview-banner" id="previewBanner" hidden>
+  <span><strong>Preview Mode</strong> — Try every feature. Unlock Pro once to remove this banner.</span>
+  <button type="button" id="enterKeyBtn">Enter License Key</button>
+  <a href="https://simplebidtools.gumroad.com/l/invoice-maker" target="_blank" rel="noopener">Get Instant Access ($24) →</a>
+</div>
+
+<main class="gate-wrap" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-pill">SimpleBidTools Pro · Invoice &amp; Receipt Maker</span>
+    <h1>Unlock Invoice &amp; Receipt Maker</h1>
+    <p class="sub">Enter the license key from your Gumroad receipt (or your Complete Bundle key). You only unlock once per device.</p>
+    <form id="unlockForm" novalidate>
+      <label class="f" for="licenseKey"><span>Gumroad license key</span>
+        <input type="text" id="licenseKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" id="unlockBtn" type="submit">Unlock App</button>
+        <button class="btn btn-ghost" id="tryPreviewBtn" type="button">Try Free Preview</button>
+      </div>
+      <div class="gate-msg" id="gateMsg"></div>
+    </form>
+    <div class="gate-links">
+      <a href="https://simplebidtools.gumroad.com/l/invoice-maker" target="_blank" rel="noopener">Need a key? Get Invoice &amp; Receipt Maker ($24 one-time) →</a>
+      <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">Browse all SimpleBidTools apps →</a>
+      <a href="./index.html">← Back to Free Quote Demo</a>
+    </div>
+    <p class="gate-trust">Questions or lost your key? Email <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a></p>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="page-head">
+    <div>
+      <h1>Simple Invoice &amp; Receipt Maker</h1>
+      <p>Build a clean invoice or PAID receipt in 30 seconds and text your customer a branded link.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="newInvBtn" type="button">+ New Invoice #</button>
+  </div>
+
+  <div class="grid">
+    <div class="editor-col">
+      <div class="card">
+        <h2>Status &amp; Invoice Details</h2>
+        <div class="seg" role="group" aria-label="Invoice status">
+          <button type="button" id="stUnpaid" class="active">Unpaid Invoice</button>
+          <button type="button" id="stPaid">PAID Receipt ✓</button>
+        </div>
+        <div class="row3">
+          <label class="f"><span>Invoice #</span><input type="text" id="invNum" value="INV-1001"></label>
+          <label class="f"><span>Date</span><input type="date" id="invDate"></label>
+          <label class="f"><span>Due Terms</span>
+            <select id="dueTerms">
+              <option value="Due on Receipt">Due on Receipt</option>
+              <option value="Net 7">Net 7 Days</option>
+              <option value="Net 14">Net 14 Days</option>
+              <option value="Net 30">Net 30 Days</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Business &amp; Payment Handles <span style="font-size:11.5px;font-weight:600;color:var(--emerald-ink)">Auto-saved</span></h2>
+        <div class="row2">
+          <label class="f"><span>Business Name</span><input type="text" id="bizName" placeholder="e.g. Summit Home Services"></label>
+          <label class="f"><span>Phone or Email</span><input type="text" id="bizContact" placeholder="(555) 234-5678 · info@company.com"></label>
+        </div>
+        <div class="row3" style="margin-top:10px;">
+          <label class="f"><span>Venmo</span><input type="text" id="venmo" placeholder="@yourhandle"></label>
+          <label class="f"><span>Zelle</span><input type="text" id="zelle" placeholder="phone or email"></label>
+          <label class="f"><span>Cash App</span><input type="text" id="cashapp" placeholder="$yourtag"></label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Payment Note or Custom Link (optional)</span>
+          <input type="text" id="payNote" placeholder="e.g. Cash, check, or card accepted on site">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Customer &amp; Job Info</h2>
+        <div class="row2">
+          <label class="f"><span>Customer Name</span><input type="text" id="custName" placeholder="e.g. Sarah Johnson"></label>
+          <label class="f"><span>Service Address / Note</span><input type="text" id="custAddr" placeholder="e.g. 412 Maple St · Deep Clean"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Line Items <button class="btn btn-ghost btn-sm" id="addItemBtn" type="button">+ Add Line</button></h2>
+        <div class="item-head"><span>Description</span><span>Qty</span><span>Price ($)</span><span></span></div>
+        <div class="items-list" id="itemsList"></div>
+        <div class="row3" style="margin-top:14px;">
+          <label class="f"><span>Discount</span><input type="number" id="discVal" min="0" step="0.01" value="0"></label>
+          <label class="f"><span>Discount Type</span>
+            <select id="discType"><option value="amt">$ Dollars</option><option value="pct">% Percent</option></select>
+          </label>
+          <label class="f"><span>Tax (%)</span><input type="number" id="taxPct" min="0" step="0.01" value="0"></label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Footer Note (optional)</span>
+          <textarea id="invNote" placeholder="Thank you for your business!"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="preview-sticky">
+      <div class="doc" id="docPreview">
+        <div class="doc-head">
+          <div>
+            <div class="doc-biz" id="pBiz">Your Business Name</div>
+            <div class="doc-contact" id="pContact">Add your phone or email</div>
+          </div>
+          <div class="doc-badge">
+            <div class="doc-type" id="pType">INVOICE</div>
+            <div class="doc-num" id="pNum">INV-1001</div>
+          </div>
+        </div>
+        <div class="doc-body">
+          <div class="paid-stamp" id="paidStamp" hidden>PAID</div>
+          <div class="doc-meta">
+            <div><b>Billed To</b><span id="pCust">Customer Name</span><div id="pAddr" style="color:var(--muted);font-size:12px;"></div></div>
+            <div style="text-align:right;"><b>Date / Terms</b><span id="pDate"></span><div id="pTerms" style="color:var(--muted);font-size:12px;"></div></div>
+          </div>
+          <table class="doc-table">
+            <thead><tr><th>Service</th><th style="text-align:center;">Qty</th><th>Amount</th></tr></thead>
+            <tbody id="pRows"></tbody>
+          </table>
+          <div class="doc-totals" id="pTotals"></div>
+          <div class="pay-box" id="pPayBox" hidden>
+            <strong id="pPayTitle">Ways to Pay</strong>
+            <div class="pay-chips" id="pPayChips"></div>
+            <div id="pPayNote" style="margin-top:6px;color:var(--muted);font-size:12px;"></div>
+          </div>
+          <div class="doc-note" id="pNote"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary full" id="shareBtn" type="button">Share Invoice / Receipt Link</button>
+        <button class="btn btn-navy" id="printBtn" type="button">Print / Save PDF</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy Text Summary</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="pinModal" hidden>
+  <div class="modal">
+    <h3>Pin to Home Screen</h3>
+    <p><strong>iPhone (Safari):</strong> Tap the Share button at the bottom, then tap <em>Add to Home Screen</em>.</p>
+    <p><strong>Android (Chrome):</strong> Tap the ⋮ menu in the top right, then tap <em>Add to Home screen</em>.</p>
+    <button class="btn btn-navy" id="closePinBtn" type="button">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ACCESS_TOKEN = "SBT-INVOICE-2026";
+  var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+  var GUMROAD_PRODUCT_ID = "";
+  var GUMROAD_PERMALINK = "invoice-maker";
+  var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+  var UNLOCK_KEY = "sbt_invoice_unlocked";
+  var SHARED_KEY = "sbt_business_profile";
+  var STATE_KEY = "sbt_invoice_state";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function money(n) { return "$" + (Number(n) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fmtDate(s) {
+    if (!s) return "";
+    var p = s.split("-"); if (p.length !== 3) return s;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  var state = {
+    paid: false,
+    numSeq: 1001,
+    items: [
+      { d: "Standard Service", q: 1, p: 175 },
+      { d: "Add-on / Materials", q: 1, p: 45 }
+    ]
+  };
+
+  function isUnlocked() { return !!(lsGet("sbt_bundle_unlocked") || lsGet(UNLOCK_KEY)); }
+  function setUnlocked(method, key) {
+    lsSet(UNLOCK_KEY, JSON.stringify({ ok: true, method: method, key: key || null, at: new Date().toISOString() }));
+  }
+  function checkAccessParam() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("access")) {
+        var a = (params.get("access") || "").trim().toUpperCase();
+        var ok = false;
+        if (a === ACCESS_TOKEN || a === BUNDLE_TOKEN) {
+          if (a === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+          setUnlocked("access");
+          ok = true;
+        }
+        params.delete("access");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        if (ok) return true;
+        if (LICENSE_RE.test(a)) { $("licenseKey").value = a; return "verify"; }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function showApp(preview) {
+    $("gate").hidden = true;
+    $("app").hidden = false;
+    $("previewBanner").hidden = !preview;
+  }
+  function showGate() {
+    $("app").hidden = true;
+    $("previewBanner").hidden = true;
+    $("gate").hidden = false;
+  }
+
+  function handleUnlock(e) {
+    if (e) e.preventDefault();
+    var key = ($("licenseKey").value || "").trim().toUpperCase();
+    var msg = $("gateMsg");
+    if (!key) { msg.textContent = "Please enter your license key."; msg.className = "gate-msg err"; return; }
+    if (key === ACCESS_TOKEN || key === BUNDLE_TOKEN) {
+      if (key === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+      setUnlocked("access");
+      msg.textContent = "Unlocked!"; msg.className = "gate-msg ok";
+      showApp(false);
+      return;
+    }
+    if (!LICENSE_RE.test(key)) {
+      msg.textContent = "Enter a valid Gumroad key (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX).";
+      msg.className = "gate-msg err";
+      return;
+    }
+    if (!GUMROAD_PRODUCT_ID) {
+      setUnlocked("license", key);
+      msg.textContent = "Unlocked!"; msg.className = "gate-msg ok";
+      showApp(false);
+      return;
+    }
+    $("unlockBtn").disabled = true;
+    msg.textContent = "Verifying key…"; msg.className = "gate-msg";
+    var body = new URLSearchParams();
+    body.set("product_id", GUMROAD_PRODUCT_ID);
+    body.set("license_key", key);
+    body.set("increment_uses_count", "false");
+    fetch("https://api.gumroad.com/v2/licenses/verify", { method: "POST", body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        $("unlockBtn").disabled = false;
+        if (res && res.success && !(res.purchase && (res.purchase.refunded || res.purchase.chargebacked))) {
+          setUnlocked("license", key); showApp(false);
+        } else {
+          msg.textContent = "License key not found. Check your receipt or email simplebidtools@gmail.com.";
+          msg.className = "gate-msg err";
+        }
+      }).catch(function () {
+        $("unlockBtn").disabled = false;
+        setUnlocked("license-offline", key); showApp(false);
+      });
+  }
+
+  function loadSaved() {
+    var sp = {};
+    try { sp = JSON.parse(lsGet(SHARED_KEY) || "{}"); } catch (e) {}
+    if (sp.business) $("bizName").value = sp.business;
+    if (sp.contact) $("bizContact").value = sp.contact;
+    if (sp.venmo) $("venmo").value = sp.venmo;
+    if (sp.zelle) $("zelle").value = sp.zelle;
+    if (sp.cashapp) $("cashapp").value = sp.cashapp;
+    if (sp.payNote) $("payNote").value = sp.payNote;
+
+    try {
+      var st = JSON.parse(lsGet(STATE_KEY) || "null");
+      if (st && typeof st === "object") {
+        if (st.numSeq) state.numSeq = st.numSeq;
+        if (st.invNum) $("invNum").value = st.invNum;
+        if (st.dueTerms) $("dueTerms").value = st.dueTerms;
+        if (typeof st.paid === "boolean") state.paid = st.paid;
+        if (Array.isArray(st.items) && st.items.length) state.items = st.items;
+        if (st.invNote) $("invNote").value = st.invNote;
+      }
+    } catch (e) {}
+    if (!$("invDate").value) $("invDate").value = todayISO();
+  }
+
+  function saveState() {
+    try {
+      var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+      sp.business = $("bizName").value.trim();
+      sp.contact = $("bizContact").value.trim();
+      sp.venmo = $("venmo").value.trim();
+      sp.zelle = $("zelle").value.trim();
+      sp.cashapp = $("cashapp").value.trim();
+      sp.payNote = $("payNote").value.trim();
+      lsSet(SHARED_KEY, JSON.stringify(sp));
+    } catch (e) {}
+    lsSet(STATE_KEY, JSON.stringify({
+      numSeq: state.numSeq,
+      invNum: $("invNum").value,
+      dueTerms: $("dueTerms").value,
+      paid: state.paid,
+      items: state.items,
+      invNote: $("invNote").value
+    }));
+  }
+
+  function renderItemsEditor() {
+    var box = $("itemsList");
+    box.innerHTML = "";
+    state.items.forEach(function (it, idx) {
+      var row = document.createElement("div");
+      row.className = "item-row";
+      var d = document.createElement("input"); d.type = "text"; d.value = it.d; d.placeholder = "Service description";
+      var q = document.createElement("input"); q.type = "number"; q.min = "0"; q.step = "0.25"; q.value = it.q;
+      var p = document.createElement("input"); p.type = "number"; p.min = "0"; p.step = "0.01"; p.value = it.p;
+      var del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.innerHTML = "&times;"; del.title = "Remove line";
+      d.addEventListener("input", function () { it.d = d.value; update(); });
+      q.addEventListener("input", function () { it.q = parseFloat(q.value) || 0; update(); });
+      p.addEventListener("input", function () { it.p = parseFloat(p.value) || 0; update(); });
+      del.addEventListener("click", function () {
+        if (state.items.length > 1) { state.items.splice(idx, 1); renderItemsEditor(); update(); }
+      });
+      row.append(d, q, p, del);
+      box.appendChild(row);
+    });
+  }
+
+  function calc() {
+    var sub = 0;
+    var rows = state.items.filter(function (it) { return it.d.trim() || it.p > 0; }).map(function (it) {
+      var amt = (Number(it.q) || 0) * (Number(it.p) || 0);
+      sub += amt;
+      return { d: it.d.trim() || "Service", q: Number(it.q) || 0, p: Number(it.p) || 0, a: amt };
+    });
+    var dVal = Math.max(0, parseFloat($("discVal").value) || 0);
+    var disc = $("discType").value === "pct" ? sub * Math.min(100, dVal) / 100 : Math.min(sub, dVal);
+    var afterDisc = Math.max(0, sub - disc);
+    var taxPct = Math.max(0, parseFloat($("taxPct").value) || 0);
+    var tax = afterDisc * taxPct / 100;
+    var grand = afterDisc + tax;
+    return { rows: rows, sub: sub, disc: disc, taxPct: taxPct, tax: tax, grand: grand };
+  }
+
+  function update() {
+    var c = calc();
+    $("stUnpaid").className = state.paid ? "" : "active";
+    $("stPaid").className = state.paid ? "active paid" : "";
+    $("pType").textContent = state.paid ? "PAID RECEIPT" : "INVOICE";
+    $("paidStamp").hidden = !state.paid;
+    $("pBiz").textContent = $("bizName").value.trim() || "Your Business Name";
+    $("pContact").textContent = $("bizContact").value.trim() || "Add your phone or email";
+    $("pNum").textContent = $("invNum").value.trim() || "INV-1001";
+    $("pCust").textContent = $("custName").value.trim() || "Valued Customer";
+    $("pAddr").textContent = $("custAddr").value.trim();
+    $("pDate").textContent = fmtDate($("invDate").value);
+    $("pTerms").textContent = state.paid ? "Paid in Full" : $("dueTerms").value;
+
+    var tb = $("pRows"); tb.innerHTML = "";
+    c.rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = r.d;
+      var td2 = document.createElement("td"); td2.style.textAlign = "center"; td2.textContent = r.q;
+      var td3 = document.createElement("td"); td3.textContent = money(r.a);
+      tr.append(td1, td2, td3); tb.appendChild(tr);
+    });
+
+    var tot = $("pTotals"); tot.innerHTML = "";
+    function addTot(l, v, cls) {
+      var d = document.createElement("div"); d.className = "doc-tot-row" + (cls ? " " + cls : "");
+      var s1 = document.createElement("span"); s1.textContent = l;
+      var s2 = document.createElement("span"); s2.textContent = v;
+      d.append(s1, s2); tot.appendChild(d);
+    }
+    if (c.disc > 0 || c.tax > 0) addTot("Subtotal", money(c.sub));
+    if (c.disc > 0) addTot("Discount", "-" + money(c.disc));
+    if (c.tax > 0) addTot("Tax (" + c.taxPct + "%)", money(c.tax));
+    addTot(state.paid ? "Total Paid" : "Total Due", money(c.grand), "grand");
+
+    var chips = [];
+    if ($("venmo").value.trim()) chips.push("Venmo: " + $("venmo").value.trim());
+    if ($("zelle").value.trim()) chips.push("Zelle: " + $("zelle").value.trim());
+    if ($("cashapp").value.trim()) chips.push("Cash App: " + $("cashapp").value.trim());
+    var pn = $("payNote").value.trim();
+    if (chips.length || pn) {
+      $("pPayBox").hidden = false;
+      $("pPayTitle").textContent = state.paid ? "Payment Methods" : "Ways to Pay";
+      var ch = $("pPayChips"); ch.innerHTML = "";
+      chips.forEach(function (t) { var s = document.createElement("span"); s.className = "pay-chip"; s.textContent = t; ch.appendChild(s); });
+      $("pPayNote").textContent = pn;
+    } else {
+      $("pPayBox").hidden = true;
+    }
+    $("pNote").textContent = $("invNote").value.trim() || "Thank you for your business!";
+    saveState();
+  }
+
+  function encodePayload() {
+    var c = calc();
+    var payload = {
+      v: 1,
+      st: state.paid ? "paid" : "unpaid",
+      num: $("invNum").value.trim() || "INV-1001",
+      dt: $("invDate").value,
+      tm: $("dueTerms").value,
+      b: $("bizName").value.trim() || "Your Service Provider",
+      c: $("bizContact").value.trim(),
+      cn: $("custName").value.trim(),
+      ca: $("custAddr").value.trim(),
+      it: c.rows.map(function (r) { return [r.d, r.q, r.a]; }),
+      sub: +c.sub.toFixed(2),
+      dc: +c.disc.toFixed(2),
+      tp: c.taxPct,
+      tx: +c.tax.toFixed(2),
+      g: +c.grand.toFixed(2),
+      vm: $("venmo").value.trim(),
+      zl: $("zelle").value.trim(),
+      ca2: $("cashapp").value.trim(),
+      pn: $("payNote").value.trim(),
+      nt: $("invNote").value.trim()
+    };
+    var json = JSON.stringify(payload);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function toast(m) {
+    $("toast").textContent = m;
+    setTimeout(function () { if ($("toast").textContent === m) $("toast").textContent = ""; }, 3200);
+  }
+  function copyText(t, okMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(t).then(function () { toast(okMsg); }, function () { fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function fallbackCopy(t, okMsg) {
+    var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("Copy failed."); }
+    document.body.removeChild(ta);
+  }
+
+  function buildSummaryText() {
+    var c = calc();
+    var biz = $("bizName").value.trim() || "Your Service Provider";
+    var lines = [(state.paid ? "PAID RECEIPT" : "INVOICE") + " " + ($("invNum").value.trim() || "") + " from " + biz];
+    if ($("bizContact").value.trim()) lines.push($("bizContact").value.trim());
+    if ($("custName").value.trim()) lines.push("For: " + $("custName").value.trim());
+    if ($("custAddr").value.trim()) lines.push("Job: " + $("custAddr").value.trim());
+    lines.push("Date: " + fmtDate($("invDate").value) + (state.paid ? " · PAID" : " · " + $("dueTerms").value));
+    lines.push("");
+    c.rows.forEach(function (r) { lines.push("- " + r.d + (r.q !== 1 ? " (x" + r.q + ")" : "") + ": " + money(r.a)); });
+    lines.push("");
+    if (c.disc > 0) lines.push("Discount: -" + money(c.disc));
+    if (c.tax > 0) lines.push("Tax (" + c.taxPct + "%): " + money(c.tax));
+    lines.push((state.paid ? "TOTAL PAID: " : "TOTAL DUE: ") + money(c.grand));
+    var pays = [];
+    if ($("venmo").value.trim()) pays.push("Venmo " + $("venmo").value.trim());
+    if ($("zelle").value.trim()) pays.push("Zelle " + $("zelle").value.trim());
+    if ($("cashapp").value.trim()) pays.push("Cash App " + $("cashapp").value.trim());
+    if (pays.length && !state.paid) lines.push("Pay via: " + pays.join(" | "));
+    if ($("payNote").value.trim()) lines.push($("payNote").value.trim());
+    return lines.join("\n");
+  }
+
+  // Wire up events
+  $("unlockForm").addEventListener("submit", handleUnlock);
+  $("tryPreviewBtn").addEventListener("click", function () { showApp(true); });
+  $("enterKeyBtn").addEventListener("click", showGate);
+  $("pinBtn").addEventListener("click", function () { $("pinModal").hidden = false; });
+  $("closePinBtn").addEventListener("click", function () { $("pinModal").hidden = true; });
+  $("pinModal").addEventListener("click", function (e) { if (e.target === $("pinModal")) $("pinModal").hidden = true; });
+
+  $("stUnpaid").addEventListener("click", function () { state.paid = false; update(); });
+  $("stPaid").addEventListener("click", function () { state.paid = true; update(); });
+  $("addItemBtn").addEventListener("click", function () { state.items.push({ d: "", q: 1, p: 0 }); renderItemsEditor(); update(); });
+  $("newInvBtn").addEventListener("click", function () {
+    state.numSeq += 1;
+    $("invNum").value = "INV-" + state.numSeq;
+    $("invDate").value = todayISO();
+    $("custName").value = ""; $("custAddr").value = "";
+    state.paid = false;
+    update();
+    toast("Started " + $("invNum").value);
+  });
+
+  ["invNum","invDate","dueTerms","bizName","bizContact","venmo","zelle","cashapp","payNote","custName","custAddr","discVal","discType","taxPct","invNote"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+
+  $("shareBtn").addEventListener("click", function () {
+    var base = new URL("./receipt.html", location.href).href;
+    var url = base + "#r=" + encodePayload();
+    if (navigator.share) {
+      navigator.share({ title: (state.paid ? "Receipt " : "Invoice ") + $("invNum").value, url: url }).catch(function () { copyText(url, "Shareable link copied!"); });
+    } else {
+      copyText(url, "Shareable invoice link copied! Paste into SMS or email.");
+    }
+  });
+  $("copyBtn").addEventListener("click", function () { copyText(buildSummaryText(), "Invoice summary copied!"); });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  loadSaved();
+  renderItemsEditor();
+  update();
+
+  var acc = checkAccessParam();
+  if (isUnlocked() || acc === true) showApp(false);
+  else if (acc === "verify") { showGate(); handleUnlock(); }
+  else showGate();
+})();
+</script>
+</body>
+</html>
