@@ -2,59 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,560;9..144,640;9..144,700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invoice &amp; Receipt · SimpleBidTools</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#FAF6F0">
 <style>
   :root {
-    --navy: #0F172A; --navy-2: #1E293B; --emerald: #10B981; --emerald-ink: #047857;
-    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC;
+    --brand: #1F6F54; --brand-dark: #185844; --brand-mid: #2A7B5F; --brand-soft: #EAF4EE;
+    --honey: #C87D28; --honey-soft: #FDF3E3; --ink: #2C261F; --muted: #6F655A;
+    --line: #E6DCCF; --bg: #FAF6F0; --card: #FFFDF9;
+    --navy: #1F6F54; --navy-2: #185844; --emerald: #2A7B5F; --emerald-ink: #185844;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding: 20px 14px 48px; }
+  body {
+    margin: 0; font-family: var(--font-body);
+    background:
+      radial-gradient(720px 340px at 50% -10%, rgba(200,125,40,.10), transparent 55%),
+      var(--bg);
+    color: var(--ink); line-height: 1.55; padding: 24px 14px 48px;
+  }
   [hidden] { display: none !important; }
   .wrap { max-width: 620px; margin: 0 auto; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 34px rgba(15,23,42,.08); }
-  .head { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 26px 26px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-  .biz { font-size: 22px; font-weight: 800; letter-spacing: -.015em; }
-  .contact { margin-top: 5px; font-size: 14px; color: #CBD5E1; }
-  .contact a { color: #6EE7B7; text-decoration: none; font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(80,56,32,.04), 0 18px 40px rgba(80,56,32,.09); }
+  .head { background: linear-gradient(145deg, #EAF4EE 0%, #FDF3E3 100%); color: var(--ink); padding: 26px 26px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 4px solid var(--brand); }
+  .biz { font-family: var(--font-display); font-size: 24px; font-weight: 640; letter-spacing: -.015em; }
+  .contact { margin-top: 5px; font-size: 14px; color: var(--muted); }
+  .contact a { color: var(--brand-dark); text-decoration: none; font-weight: 700; }
   .contact a:hover { text-decoration: underline; }
   .badge { text-align: right; flex: none; }
-  .badge .type { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #34D399; }
-  .badge .num { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .badge .type { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+  .badge .num { font-size: 18px; font-weight: 700; margin-top: 2px; font-family: var(--font-display); }
   .body { padding: 24px 26px 28px; position: relative; }
   .paid-stamp {
-    position: absolute; top: 18px; right: 24px; border: 3.5px solid #10B981; color: #047857; background: rgba(236,253,245,.95);
-    font-size: 18px; font-weight: 900; letter-spacing: .14em; padding: 5px 14px; border-radius: 9px; transform: rotate(-7deg);
+    position: absolute; top: 18px; right: 24px; border: 3.5px solid var(--brand); color: var(--brand-dark); background: rgba(234,244,238,.95);
+    font-size: 18px; font-weight: 800; letter-spacing: .14em; padding: 5px 14px; border-radius: 10px; transform: rotate(-7deg);
   }
   .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .meta b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
   table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
   th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 0 9px; border-bottom: 1.5px solid var(--line); }
   th:last-child, td:last-child { text-align: right; }
-  td { padding: 11px 0; border-bottom: 1px dashed var(--line); color: #334155; }
-  td:first-child { font-weight: 600; color: var(--ink); padding-right: 10px; }
+  td { padding: 11px 0; border-bottom: 1px dashed var(--line); color: var(--ink); }
+  td:first-child { font-weight: 700; color: var(--ink); padding-right: 10px; }
   .totals { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; font-size: 15px; }
-  .trow { display: flex; justify-content: space-between; color: #475569; }
-  .trow.grand { margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--navy); font-size: 22px; font-weight: 900; color: var(--navy); }
-  .trow.grand span:last-child { color: var(--emerald-ink); }
-  .pay-box { margin-top: 20px; background: #ECFDF5; border: 1.5px solid #A7F3D0; border-radius: 14px; padding: 14px 16px; }
-  .pay-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #065F46; margin-bottom: 8px; }
+  .trow { display: flex; justify-content: space-between; color: var(--muted); }
+  .trow.grand { margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--brand); font-size: 22px; font-weight: 700; color: var(--ink); font-family: var(--font-display); }
+  .trow.grand span:last-child { color: var(--brand-dark); }
+  .pay-box { margin-top: 20px; background: var(--brand-soft); border: 1.5px solid #C9E0D4; border-radius: 16px; padding: 14px 16px; }
+  .pay-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-dark); margin-bottom: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: #fff; border: 1px solid #6EE7B7; border-radius: 9px; padding: 6px 11px; font-size: 13.5px; font-weight: 700; color: var(--navy); }
-  .pnote { margin-top: 8px; font-size: 13px; color: #065F46; }
+  .chip { background: #fff; border: 1px solid #C9E0D4; border-radius: 999px; padding: 6px 11px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .pnote { margin-top: 8px; font-size: 13px; color: var(--brand-dark); }
   .note { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
   .btns { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { flex: 1; min-width: 140px; padding: 11px 16px; border-radius: 11px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; border: 1.5px solid var(--line); background: #fff; color: var(--navy); }
-  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn { flex: 1; min-width: 140px; padding: 11px 16px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
   .foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: var(--muted); }
-  .foot a { color: var(--emerald-ink); font-weight: 700; text-decoration: none; }
-  .empty { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px 24px; text-align: center; }
-  .empty h1 { margin: 0 0 8px; font-size: 20px; }
+  .foot a { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .empty { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 24px; text-align: center; }
+  .empty h1 { margin: 0 0 8px; font-size: 22px; font-family: var(--font-display); }
   .empty p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
-  .empty a { display: inline-block; background: var(--emerald); color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 10px; text-decoration: none; }
+  .empty a { display: inline-block; background: var(--brand); color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 999px; text-decoration: none; }
   @media (max-width: 480px) {
     .head, .body { padding: 18px; }
     .meta { grid-template-columns: 1fr; }
@@ -110,7 +123,7 @@
     <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">Explore SimpleBidTools</a>
   </div>
 
-  <div class="foot">Clean instant invoices powered by <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">SimpleBidTools</a></div>
+  <div class="foot">Friendly invoices powered by <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">SimpleBidTools</a></div>
 </div>
 <script>
 (function () {

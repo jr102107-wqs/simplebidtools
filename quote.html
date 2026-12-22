@@ -2,62 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,560;9..144,640;9..144,700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Quote · SimpleBidTools</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#FAF6F0">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Cg fill='%230F172A' opacity='.85'%3E%3Crect x='21' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='37' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='43' width='14' height='5' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F6F54'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%23FDF3E3'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%231F6F54'/%3E%3Cg fill='%231F6F54' opacity='.85'%3E%3Crect x='21' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='37' y='27' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='29' y='35' width='6' height='5' rx='1.5'/%3E%3Crect x='21' y='43' width='14' height='5' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%231F6F54' stroke='%23C87D28' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%23FDF3E3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --navy: #0F172A; --navy2: #1E293B; --emerald: #10B981; --emerald-dark: #047857;
-    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F1F5F9; --card: #fff;
+    --brand: #1F6F54; --brand-dark: #185844; --brand-mid: #2A7B5F; --brand-soft: #EAF4EE;
+    --honey: #C87D28; --honey-soft: #FDF3E3; --ink: #2C261F; --muted: #6F655A;
+    --line: #E6DCCF; --bg: #FAF6F0; --card: #FFFDF9;
+    --navy: #1F6F54; --emerald: #2A7B5F; --emerald-dark: #185844;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+  body {
+    margin: 0; font-family: var(--font-body);
+    background:
+      radial-gradient(720px 340px at 50% -10%, rgba(200,125,40,.10), transparent 55%),
+      radial-gradient(640px 300px at 100% 20%, rgba(31,111,84,.08), transparent 50%),
+      var(--bg);
+    color: var(--ink); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column;
+  }
   [hidden] { display: none !important; }
-  .page { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 28px 16px 32px; }
-  .sheet { background: var(--card); border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 16px 40px rgba(15,23,42,.10); overflow: hidden; }
-  .sheet-head { background: linear-gradient(140deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 26px 26px 22px; position: relative; }
-  .sheet-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--emerald); }
+  .page { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 32px 16px 28px; }
+  .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(80,56,32,.04), 0 18px 40px rgba(80,56,32,.09); overflow: hidden; }
+  .sheet-head { background: linear-gradient(145deg, #EAF4EE 0%, #FDF3E3 100%); color: var(--ink); padding: 26px 26px 22px; position: relative; }
+  .sheet-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--brand); }
   .head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .biz { margin: 0; font-size: clamp(22px, 5.5vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
-  .badge { flex: none; display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.18); border: 1px solid rgba(16,185,129,.5); color: #6EE7B7; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-top: 4px; }
-  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+  .biz { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 5.5vw, 30px); font-weight: 640; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; color: var(--ink); }
+  .badge { flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #C9E0D4; color: var(--brand-dark); font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-top: 4px; }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-mid); }
   .contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
-  .contact a { color: #A7F3D0; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+  .contact a { color: var(--brand-dark); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
   .contact a:hover { text-decoration: underline; }
-  .date { margin-top: 10px; color: #CBD5E1; font-size: 14px; }
+  .date { margin-top: 10px; color: var(--muted); font-size: 14px; }
   .sheet-body { padding: 22px 26px 24px; }
-  .prepared { background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
-  .prepared .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
-  .prepared .v { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+  .prepared { background: var(--honey-soft); border: 1px solid #F0D7B0; border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; }
+  .prepared .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--honey); font-weight: 700; }
+  .prepared .v { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
   .service { color: var(--muted); font-size: 14.5px; margin: 0 0 8px; }
   table.items { width: 100%; border-collapse: collapse; font-size: 15.5px; }
   table.items td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.items td:last-child { text-align: right; white-space: nowrap; padding-left: 14px; font-variant-numeric: tabular-nums; }
-  table.items tr.sum td { font-weight: 600; }
-  table.items tr.disc td { color: var(--emerald-dark); }
-  table.items tr.total td { font-size: 22px; font-weight: 800; border-bottom: 0; padding-top: 14px; color: var(--navy); }
-  .total-box { margin-top: 14px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .total-box .k { font-weight: 700; color: var(--emerald-dark); }
-  .total-box .v { font-size: 26px; font-weight: 800; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+  table.items tr.sum td { font-weight: 700; }
+  table.items tr.disc td { color: var(--brand-dark); }
+  table.items tr.total td { font-size: 22px; font-weight: 700; border-bottom: 0; padding-top: 14px; color: var(--ink); font-family: var(--font-display); }
+  .total-box { margin-top: 14px; background: var(--brand-soft); border: 1px solid #C9E0D4; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .total-box .k { font-weight: 700; color: var(--brand-dark); }
+  .total-box .v { font-size: 26px; font-weight: 700; color: var(--brand-dark); font-variant-numeric: tabular-nums; font-family: var(--font-display); }
   .note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
-  .btn { border: 0; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-  .btn.primary { background: var(--emerald); color: #04231a; }
-  .btn.primary:hover { background: #34d399; }
-  .btn.ghost { background: #E2E8F0; color: var(--navy); }
-  .btn.ghost:hover { background: #CBD5E1; }
-  .copied { font-size: 13.5px; color: var(--emerald-dark); font-weight: 600; }
+  .btn { border: 0; border-radius: 999px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-dark); }
+  .btn.ghost { background: var(--honey-soft); color: var(--honey); }
+  .btn.ghost:hover { background: #F6E6C8; }
+  .copied { font-size: 13.5px; color: var(--brand-dark); font-weight: 700; }
   .empty { padding: 40px 26px; text-align: center; }
-  .empty h1 { margin: 0 0 8px; font-size: 22px; }
+  .empty h1 { margin: 0 0 8px; font-size: 24px; font-family: var(--font-display); font-weight: 640; }
   .empty p { color: var(--muted); margin: 0 0 18px; }
   .attrib { text-align: center; padding: 6px 16px 22px; font-size: 13px; color: var(--muted); }
   .attrib a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-  .attrib a:hover { color: var(--navy); text-decoration: underline; }
-  .attrib .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--emerald); display: inline-block; }
+  .attrib a:hover { color: var(--brand-dark); text-decoration: underline; }
+  .attrib .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--brand); display: inline-block; }
   @media (max-width: 420px) {
     .sheet-head { padding: 22px 18px 20px; }
     .sheet-body { padding: 18px 18px 20px; }
@@ -67,7 +81,7 @@
     body { background: #fff; }
     .actions, .attrib { display: none !important; }
     .page { padding: 0; max-width: none; }
-    .sheet { box-shadow: none; border-radius: 0; }
+    .sheet { box-shadow: none; border-radius: 0; border: 0; }
     .sheet-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -108,7 +122,7 @@
 </main>
 
 <footer class="attrib">
-  <a href="https://jr102107-wqs.github.io/simplebidtools/"><span class="dot" aria-hidden="true"></span>Clean instant quotes powered by SimpleBidTools</a>
+  <a href="https://jr102107-wqs.github.io/simplebidtools/"><span class="dot" aria-hidden="true"></span>Warm, clear quotes powered by SimpleBidTools</a>
 </footer>
 
 <script>
@@ -134,7 +148,7 @@
     else {
       var digits = c.replace(/[^\d+]/g, "");
       if (digits.replace(/\D/g, "").length >= 7) a.href = "tel:" + digits;
-      else { var sp = document.createElement("span"); sp.textContent = c; sp.style.color = "#CBD5E1"; return sp; }
+      else { var sp = document.createElement("span"); sp.textContent = c; sp.style.color = "#6F655A"; return sp; }
     }
     return a;
   }
