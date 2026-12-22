@@ -316,6 +316,8 @@ var GUMROAD_PRODUCT_ID = "5mtx8_TU5wk5auAd296k-A==";
 var GUMROAD_PRODUCT_PERMALINK = "quote-calculator";
 // One-tap access token used by the "Open SimpleBidTools" button on the Gumroad receipt.
 var ACCESS_TOKEN = "SBT-PRO-2026";
+var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+var SHARED_PROFILE_KEY = "sbt_business_profile";
 var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
 var UNLOCK_KEY = "sbt_pro_unlocked";
 var PROFILE_KEY = "sbt_pro_profile";
@@ -392,6 +394,7 @@ function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
 /* ===================== Unlock ===================== */
 function isUnlocked() {
+  if (lsGet("sbt_bundle_unlocked")) return true;
   var v = lsGet(UNLOCK_KEY);
   if (!v) return false;
   try { return JSON.parse(v).ok === true; } catch (e) { return v === "1"; }
@@ -432,7 +435,7 @@ function handleUnlock(e) {
   if (e) e.preventDefault();
   var key = normalizeKey($("licenseKey").value);
   if (!key) { setGateMsg("Please enter your license key.", "err"); return; }
-  if (key === ACCESS_TOKEN) { setUnlocked("access"); setGateMsg("Unlocked!", "ok"); showApp(); return; }
+  if (key === ACCESS_TOKEN || key === BUNDLE_TOKEN) { if (key === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1"); setUnlocked("access"); setGateMsg("Unlocked!", "ok"); showApp(); return; }
   if (!LICENSE_RE.test(key)) {
     setGateMsg("That doesn't look like a Gumroad license key. It should look like XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX.", "err");
     return;
@@ -467,7 +470,7 @@ function checkAccessParam() {
     var params = new URLSearchParams(location.search);
     if (params.has("access")) {
       var a = (params.get("access") || "").trim().toUpperCase();
-      if (a === ACCESS_TOKEN) { setUnlocked("access"); unlockedByLink = true; }
+      if (a === ACCESS_TOKEN || a === BUNDLE_TOKEN) { if (a === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1"); setUnlocked("access"); unlockedByLink = true; }
       else if (LICENSE_RE.test(a)) { /* license keys in links are verified below */ }
       params.delete("access");
       var qs = params.toString();
@@ -491,6 +494,14 @@ function loadProfile() {
         if (p.lastTrade && PRESETS[p.lastTrade]) currentTrade = p.lastTrade;
       }
     }
+    var sRaw = lsGet(SHARED_PROFILE_KEY);
+    if (sRaw) {
+      var sp = JSON.parse(sRaw);
+      if (sp && typeof sp === "object") {
+        if (!profile.business && sp.business) profile.business = sp.business;
+        if (!profile.contact && (sp.contact || sp.phone || sp.email)) profile.contact = sp.contact || [sp.phone, sp.email].filter(Boolean).join(" · ");
+      }
+    }
   } catch (e) {}
 }
 function saveProfile() {
@@ -505,6 +516,12 @@ function saveProfile() {
     hours: $("hours").value, labor: $("labor").value, supplies: $("supplies").value
   };
   lsSet(PROFILE_KEY, JSON.stringify(profile));
+  try {
+    var sp = JSON.parse(lsGet(SHARED_PROFILE_KEY) || "{}");
+    if (profile.business) sp.business = profile.business;
+    if (profile.contact) sp.contact = profile.contact;
+    lsSet(SHARED_PROFILE_KEY, JSON.stringify(sp));
+  } catch (e) {}
 }
 
 /* ===================== Calculator ===================== */

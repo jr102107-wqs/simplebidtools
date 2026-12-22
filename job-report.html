@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimpleBidTools Pro · Before/After Job Report &amp; Checklist</title>
+<meta name="description" content="Create proof-of-work job reports with completion checklists and before/after photos right in your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimpleBidTools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0F172A; --navy-2: #1E293B;
+    --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5; --emerald-ink: #047857;
+    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC; --card: #FFFFFF;
+    --danger: #DC2626; --radius: 16px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 10px 26px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  .app-bar { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); padding-top: env(safe-area-inset-top); }
+  .app-bar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; min-width: 0; }
+  .app-right { display: flex; align-items: center; gap: 8px; }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6EE7B7; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pro-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .pin-btn { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E2E8F0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+
+  .preview-banner { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 8px 16px; font-size: 13px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .preview-banner button, .preview-banner a { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none; cursor: pointer; }
+  .preview-banner button { background: var(--navy); color: #fff; border: 0; }
+  .preview-banner a { background: var(--emerald); color: #fff; }
+
+  .gate-wrap { max-width: 480px; margin: 40px auto; padding: 0 18px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px; box-shadow: var(--shadow); }
+  .gate-pill { display: inline-flex; background: var(--emerald-soft); color: var(--emerald-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .gate-card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--muted); }
+  .gate-msg { font-size: 13.5px; min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+  .gate-msg.err { color: var(--danger); }
+  .gate-msg.ok { color: var(--emerald-ink); }
+  .gate-links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .gate-links a { color: var(--emerald-ink); font-weight: 600; text-decoration: none; }
+  .gate-trust { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+  .gate-trust a { color: var(--navy); font-weight: 600; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 22px 18px 56px; }
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; color: var(--navy); }
+  .page-head p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .trade-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .trade-btn { padding: 8px 6px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; text-align: center; transition: all .15s; }
+  .trade-btn:hover { border-color: #94A3B8; }
+  .trade-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #334155; }
+  input[type="text"], input[type="date"], textarea {
+    width: 100%; font: inherit; font-size: 14.5px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+  textarea { resize: vertical; min-height: 64px; }
+
+  /* Checklist editor */
+  .chk-list { display: flex; flex-direction: column; gap: 7px; }
+  .chk-row { display: grid; grid-template-columns: 22px 1fr 32px; gap: 8px; align-items: center; }
+  .chk-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--emerald); cursor: pointer; }
+  .del-btn { width: 32px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: #94A3B8; font-size: 17px; cursor: pointer; }
+  .del-btn:hover { color: var(--danger); border-color: #FECACA; background: #FEF2F2; }
+
+  /* Photo pairs editor */
+  .pair-box { border: 1.5px dashed #CBD5E1; border-radius: 14px; padding: 12px; background: #F8FAFC; }
+  .pair-box + .pair-box { margin-top: 12px; }
+  .pair-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pair-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .slot { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px; text-align: center; position: relative; }
+  .slot .tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+  .slot .tag.b { background: #E2E8F0; color: #334155; }
+  .slot .tag.a { background: #D1FAE5; color: #047857; }
+  .slot img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px; }
+  .slot label.upload-btn { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--navy); background: #F1F5F9; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .slot input[type="file"] { display: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 14.5px; padding: 11px 16px; border-radius: 11px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; width: 100%; }
+  .btn-primary { background: var(--emerald); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,.25); }
+  .btn-primary:hover { background: var(--emerald-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; width: auto; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .toast { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--emerald-ink); min-height: 20px; text-align: center; }
+
+  /* Live Report Preview */
+  .preview-sticky { position: sticky; top: 68px; }
+  .rep { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  .rep-head { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .rep-biz { font-size: 19px; font-weight: 800; }
+  .rep-contact { font-size: 12.5px; color: #CBD5E1; margin-top: 2px; }
+  .rep-badge { background: rgba(16,185,129,.18); border: 1px solid rgba(52,211,153,.5); color: #6EE7B7; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .rep-body { padding: 18px 22px 22px; }
+  .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .rep-meta b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .rep-sec { margin-top: 14px; }
+  .rep-sec h3 { margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+  .rep-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+  .rep-checks li { display: flex; align-items: flex-start; gap: 7px; color: #1E293B; }
+  .rep-checks .ck { flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--emerald); color: #fff; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .rep-pair { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #F8FAFC; }
+  .rep-pair-cap { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .rep-pair-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rep-img-wrap { position: relative; border-radius: 8px; overflow: hidden; background: #E2E8F0; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 12px; }
+  .rep-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rep-img-lbl { position: absolute; top: 6px; left: 6px; background: rgba(15,23,42,.82); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 6px; }
+  .rep-img-lbl.after { background: #059669; }
+  .rep-notes { margin-top: 14px; background: var(--emerald-soft); border: 1px solid #A7F3D0; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #065F46; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; width: 100%; padding: 22px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .preview-sticky { position: static; }
+  }
+  @media (max-width: 560px) {
+    .trade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row2, .rep-checks, .actions { grid-template-columns: 1fr; }
+    .app-bar-inner { padding: 9px 12px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .app-bar, .preview-banner, .page-head, .editor-col, .actions, .toast, .modal-bg { display: none !important; }
+    .wrap { padding: 0; max-width: 100%; }
+    .grid { display: block; }
+    .rep { border: 0; box-shadow: none; }
+    .rep-head, .rep-checks .ck, .rep-img-lbl, .rep-notes { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="app-brand" href="./suite.html">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10B981"/><rect x="17" y="10" width="30" height="44" rx="5" fill="#0F172A"/><rect x="21" y="15" width="22" height="8" rx="2" fill="#34D399"/><circle cx="40" cy="41" r="6" fill="#10B981"/><path d="M37.5 41l1.8 1.8 3.2-3.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimpleBidTools</span>
+    </a>
+    <div class="app-right">
+      <span class="pro-badge"><i></i>Pro</span>
+      <button class="pin-btn" id="pinBtn" type="button">Pin to Home Screen</button>
+    </div>
+  </div>
+</header>
+
+<div class="preview-banner" id="previewBanner" hidden>
+  <span><strong>Preview Mode</strong> — Test checklists &amp; photo reports. Unlock Pro once to remove this banner.</span>
+  <button type="button" id="enterKeyBtn">Enter License Key</button>
+  <a href="https://simplebidtools.gumroad.com/l/job-report" target="_blank" rel="noopener">Get Instant Access ($19) →</a>
+</div>
+
+<main class="gate-wrap" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-pill">SimpleBidTools Pro · Job Report &amp; Checklist</span>
+    <h1>Unlock Before/After Job Report</h1>
+    <p class="sub">Enter your Gumroad license key (or Complete Bundle key) once to unlock proof-of-work reports on this device.</p>
+    <form id="unlockForm" novalidate>
+      <label class="f" for="licenseKey"><span>Gumroad license key</span>
+        <input type="text" id="licenseKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" id="unlockBtn" type="submit">Unlock App</button>
+        <button class="btn btn-ghost" id="tryPreviewBtn" type="button">Try Free Preview</button>
+      </div>
+      <div class="gate-msg" id="gateMsg"></div>
+    </form>
+    <div class="gate-links">
+      <a href="https://simplebidtools.gumroad.com/l/job-report" target="_blank" rel="noopener">Need a key? Get Job Report &amp; Checklist ($19 one-time) →</a>
+      <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">Browse all SimpleBidTools apps →</a>
+      <a href="./index.html">← Back to Free Quote Demo</a>
+    </div>
+    <p class="gate-trust">Need help? Email <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a></p>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="page-head">
+    <h1>Before/After Job Report &amp; Checklist</h1>
+    <p>Check off finished tasks, snap before/after photos, and send homeowners a clean proof-of-work report.</p>
+  </div>
+
+  <div class="grid">
+    <div class="editor-col">
+      <div class="card">
+        <h2>1. Pick Your Trade Preset</h2>
+        <div class="trade-grid" id="tradeBtns"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Job &amp; Customer Details</h2>
+        <div class="row2">
+          <label class="f"><span>Business Name</span><input type="text" id="bizName" placeholder="e.g. ClearView Exterior"></label>
+          <label class="f"><span>Phone or Email</span><input type="text" id="bizContact" placeholder="(555) 234-5678"></label>
+        </div>
+        <div class="row2" style="margin-top:10px;">
+          <label class="f"><span>Customer Name</span><input type="text" id="custName" placeholder="e.g. Mark &amp; Elena Davis"></label>
+          <label class="f"><span>Job Date</span><input type="date" id="jobDate"></label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Service Address / Job Title</span>
+          <input type="text" id="jobAddr" placeholder="e.g. 214 Oak Ridge Dr · Full Driveway Wash">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>3. Completion Checklist <button class="btn btn-ghost btn-sm" id="addTaskBtn" type="button">+ Add Task</button></h2>
+        <div class="chk-list" id="chkList"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. Before &amp; After Photos <button class="btn btn-ghost btn-sm" id="addPairBtn" type="button">+ Add Photo Pair</button></h2>
+        <p style="margin:-4px 0 10px;font-size:12.5px;color:var(--muted);">Photos stay 100% on your device (auto-compressed in your browser for fast PDF saving).</p>
+        <div id="pairsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>5. Tech Notes &amp; Next Service</h2>
+        <label class="f"><span>Technician Notes / Next Recommended Service</span>
+          <textarea id="techNotes" placeholder="e.g. Treated heavy oil spot near garage door. Recommend sealing driveway in spring."></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="preview-sticky">
+      <div class="rep">
+        <div class="rep-head">
+          <div>
+            <div class="rep-biz" id="pBiz">Your Business Name</div>
+            <div class="rep-contact" id="pContact">Add your phone or email</div>
+          </div>
+          <span class="rep-badge">Job Complete ✓</span>
+        </div>
+        <div class="rep-body">
+          <div class="rep-meta">
+            <div><b>Customer</b><span id="pCust">Customer Name</span><div id="pAddr" style="color:var(--muted);font-size:12px;"></div></div>
+            <div style="text-align:right;"><b>Service &amp; Date</b><span id="pTrade">House Cleaning</span><div id="pDate" style="color:var(--muted);font-size:12px;"></div></div>
+          </div>
+          <div class="rep-sec">
+            <h3>Completed Tasks (<span id="pDoneCount">0</span>)</h3>
+            <ul class="rep-checks" id="pChecks"></ul>
+          </div>
+          <div class="rep-sec" id="pPhotosSec" hidden>
+            <h3>Before &amp; After Photos</h3>
+            <div id="pPhotos"></div>
+          </div>
+          <div class="rep-notes" id="pNotesBox" hidden>
+            <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">Technician Notes</strong>
+            <span id="pNotes"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="printBtn" type="button">Print / Save PDF Report</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy Job Summary Text</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="pinModal" hidden>
+  <div class="modal">
+    <h3>Pin to Home Screen</h3>
+    <p><strong>iPhone (Safari):</strong> Tap Share, then <em>Add to Home Screen</em>.</p>
+    <p><strong>Android (Chrome):</strong> Tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
+    <button class="btn btn-navy" id="closePinBtn" type="button">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ACCESS_TOKEN = "SBT-REPORT-2026";
+  var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+  var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+  var UNLOCK_KEY = "sbt_report_unlocked";
+  var SHARED_KEY = "sbt_business_profile";
+
+  var PRESETS = {
+    cleaning: { label: "House Cleaning", tasks: ["Kitchen counters, sink & stovetop sanitized", "Bathrooms scrubbed, mirrors & fixtures shined", "All floors vacuumed and mopped", "Baseboards, sills & high-touch switches dusted", "Trash emptied and liners replaced", "Final walkthrough completed"] },
+    detailing: { label: "Mobile Detailing", tasks: ["Foam pre-wash & two-bucket hand wash", "Wheels, tires & wheel wells cleaned + dressed", "Interior full vacuum & crevices blown out", "Dashboard, console & door panels wiped + UV protected", "Interior & exterior glass streak-free", "Final paint & trim inspection"] },
+    lawn: { label: "Lawn Care", tasks: ["Full turf mowed at uniform height", "String trimming along beds, fences & obstacles", "Sidewalks, driveway & curbs crisply edged", "All clippings blown off walkways & patios", "Gates securely latched upon exit"] },
+    pressure: { label: "Pressure Washing", tasks: ["Pre-wet surrounding plants & protected outlets", "Applied biodegradable surface pre-treatment", "Surface cleaned evenly (zero striping)", "Rinsed siding, trim & walkways thoroughly", "Post-treated stubborn stains & final rinse"] },
+    handyman: { label: "Handyman", tasks: ["Protected work area & flooring", "Completed requested repair / installation", "Tested alignment, fasteners & operation", "Cleaned up dust, scraps & debris", "Customer walkthrough / sign-off"] },
+    window: { label: "Window Cleaning", tasks: ["Removed & brushed screens clean", "Washed exterior & interior glass panes", "Wiped window tracks, sills & frames", "Spot-checked for streaks in direct light", "Reinstalled all screens securely"] },
+    junk: { label: "Junk Removal", tasks: ["Removed all agreed items safely", "Protected walls, doorways & floors during haul", "Swept clean loading zone & driveway", "Sorted recyclables / donation items", "Final area check with customer"] },
+    painting: { label: "Interior Painting", tasks: ["Masked trim, floors & furniture with drop cloths", "Patched nail holes & sanded rough spots", "Cut in clean edges around ceilings & trim", "Applied even finish coats", "Removed tape & cleaned workspace"] },
+    carpet: { label: "Carpet Cleaning", tasks: ["Pre-vacuumed high-traffic lanes", "Applied pre-spray & spot-treated stains", "Hot-water extraction & deep rinse", "Groomed fibers for faster drying", "Placed corner guards & cleaned entry"] },
+    pool: { label: "Pool Service", tasks: ["Skimmed surface & emptied skimmer/pump baskets", "Brushed walls, steps & tile line", "Vacuumed pool floor", "Tested & balanced pH, chlorine & alkalinity", "Checked filter pressure & latched pool gate"] }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fmtDate(s) { if (!s) return ""; var p = s.split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : s; }
+
+  var currentTrade = "cleaning";
+  var tasks = [];
+  var pairs = [{ caption: "Main Area", before: "", after: "" }];
+
+  function isUnlocked() { return !!(lsGet("sbt_bundle_unlocked") || lsGet(UNLOCK_KEY)); }
+  function setUnlocked(m, k) { lsSet(UNLOCK_KEY, JSON.stringify({ ok: true, method: m, key: k || null, at: new Date().toISOString() })); }
+  function checkAccess() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("access")) {
+        var a = (params.get("access") || "").trim().toUpperCase();
+        var ok = false;
+        if (a === ACCESS_TOKEN || a === BUNDLE_TOKEN) {
+          if (a === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+          setUnlocked("access"); ok = true;
+        }
+        params.delete("access");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        if (ok) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showApp(preview) { $("gate").hidden = true; $("app").hidden = false; $("previewBanner").hidden = !preview; }
+  function showGate() { $("app").hidden = true; $("previewBanner").hidden = true; $("gate").hidden = false; }
+
+  function handleUnlock(e) {
+    if (e) e.preventDefault();
+    var key = ($("licenseKey").value || "").trim().toUpperCase();
+    var msg = $("gateMsg");
+    if (!key) { msg.textContent = "Please enter your license key."; msg.className = "gate-msg err"; return; }
+    if (key === ACCESS_TOKEN || key === BUNDLE_TOKEN || LICENSE_RE.test(key)) {
+      if (key === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+      setUnlocked(LICENSE_RE.test(key) ? "license" : "access", key);
+      msg.textContent = "Unlocked!"; msg.className = "gate-msg ok";
+      showApp(false);
+    } else {
+      msg.textContent = "Enter a valid Gumroad key (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX).";
+      msg.className = "gate-msg err";
+    }
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 900;
+        var scale = Math.min(1, maxW / img.width);
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL("image/jpeg", 0.78));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function buildTrades() {
+    var box = $("tradeBtns"); box.innerHTML = "";
+    Object.keys(PRESETS).forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "trade-btn" + (k === currentTrade ? " active" : "");
+      b.textContent = PRESETS[k].label;
+      b.addEventListener("click", function () {
+        currentTrade = k;
+        tasks = PRESETS[k].tasks.map(function (t) { return { text: t, done: true }; });
+        buildTrades(); renderTasks(); updatePreview();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderTasks() {
+    var box = $("chkList"); box.innerHTML = "";
+    tasks.forEach(function (t, i) {
+      var row = document.createElement("div"); row.className = "chk-row";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = t.done;
+      var inp = document.createElement("input"); inp.type = "text"; inp.value = t.text; inp.placeholder = "Completed task...";
+      var del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.innerHTML = "&times;";
+      cb.addEventListener("change", function () { t.done = cb.checked; updatePreview(); });
+      inp.addEventListener("input", function () { t.text = inp.value; updatePreview(); });
+      del.addEventListener("click", function () { tasks.splice(i, 1); renderTasks(); updatePreview(); });
+      row.append(cb, inp, del); box.appendChild(row);
+    });
+  }
+
+  function renderPairs() {
+    var box = $("pairsList"); box.innerHTML = "";
+    pairs.forEach(function (pr, idx) {
+      var card = document.createElement("div"); card.className = "pair-box";
+      var head = document.createElement("div"); head.className = "pair-head";
+      var cap = document.createElement("input"); cap.type = "text"; cap.value = pr.caption; cap.placeholder = "Area caption (e.g. Front Driveway)"; cap.style.maxWidth = "260px";
+      cap.addEventListener("input", function () { pr.caption = cap.value; updatePreview(); });
+      head.appendChild(cap);
+      if (pairs.length > 1) {
+        var del = document.createElement("button"); del.type = "button"; del.className = "del-btn"; del.innerHTML = "&times;";
+        del.addEventListener("click", function () { pairs.splice(idx, 1); renderPairs(); updatePreview(); });
+        head.appendChild(del);
+      }
+      var slots = document.createElement("div"); slots.className = "pair-slots";
+      ["before", "after"].forEach(function (side) {
+        var sl = document.createElement("div"); sl.className = "slot";
+        var tag = document.createElement("span"); tag.className = "tag " + (side === "before" ? "b" : "a"); tag.textContent = side.toUpperCase();
+        sl.appendChild(tag);
+        if (pr[side]) {
+          var im = document.createElement("img"); im.src = pr[side]; im.alt = side; sl.appendChild(im);
+        }
+        var lbl = document.createElement("label"); lbl.className = "upload-btn"; lbl.textContent = pr[side] ? "Change Photo" : "+ Upload " + (side === "before" ? "Before" : "After");
+        var fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*";
+        fi.addEventListener("change", function () {
+          if (fi.files && fi.files[0]) compressImage(fi.files[0], function (dataUrl) { pr[side] = dataUrl; renderPairs(); updatePreview(); });
+        });
+        lbl.appendChild(fi); sl.appendChild(lbl);
+        slots.appendChild(sl);
+      });
+      card.append(head, slots); box.appendChild(card);
+    });
+  }
+
+  function saveShared() {
+    try {
+      var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+      sp.business = $("bizName").value.trim();
+      sp.contact = $("bizContact").value.trim();
+      lsSet(SHARED_KEY, JSON.stringify(sp));
+    } catch (e) {}
+  }
+
+  function updatePreview() {
+    $("pBiz").textContent = $("bizName").value.trim() || "Your Business Name";
+    $("pContact").textContent = $("bizContact").value.trim() || "Add your phone or email";
+    $("pCust").textContent = $("custName").value.trim() || "Valued Customer";
+    $("pAddr").textContent = $("jobAddr").value.trim();
+    $("pTrade").textContent = PRESETS[currentTrade].label;
+    $("pDate").textContent = fmtDate($("jobDate").value);
+
+    var done = tasks.filter(function (t) { return t.done && t.text.trim(); });
+    $("pDoneCount").textContent = done.length;
+    var ul = $("pChecks"); ul.innerHTML = "";
+    done.forEach(function (t) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="ck">✓</span><span></span>';
+      li.querySelector("span:last-child").textContent = t.text;
+      ul.appendChild(li);
+    });
+
+    var activePairs = pairs.filter(function (pr) { return pr.before || pr.after; });
+    if (activePairs.length) {
+      $("pPhotosSec").hidden = false;
+      var pb = $("pPhotos"); pb.innerHTML = "";
+      activePairs.forEach(function (pr) {
+        var d = document.createElement("div"); d.className = "rep-pair";
+        if (pr.caption.trim()) { var c = document.createElement("div"); c.className = "rep-pair-cap"; c.textContent = pr.caption; d.appendChild(c); }
+        var g = document.createElement("div"); g.className = "rep-pair-imgs";
+        ["before", "after"].forEach(function (side) {
+          var w = document.createElement("div"); w.className = "rep-img-wrap";
+          if (pr[side]) { var im = document.createElement("img"); im.src = pr[side]; im.alt = side; w.appendChild(im); }
+          else { w.textContent = "No " + side + " photo"; }
+          var lb = document.createElement("span"); lb.className = "rep-img-lbl" + (side === "after" ? " after" : ""); lb.textContent = side.toUpperCase();
+          w.appendChild(lb); g.appendChild(w);
+        });
+        d.appendChild(g); pb.appendChild(d);
+      });
+    } else {
+      $("pPhotosSec").hidden = true;
+    }
+
+    var notes = $("techNotes").value.trim();
+    $("pNotesBox").hidden = !notes;
+    $("pNotes").textContent = notes;
+    saveShared();
+  }
+
+  function toast(m) { $("toast").textContent = m; setTimeout(function () { if ($("toast").textContent === m) $("toast").textContent = ""; }, 3000); }
+  function copySummary() {
+    var done = tasks.filter(function (t) { return t.done && t.text.trim(); });
+    var lines = ["JOB COMPLETE REPORT — " + ($("bizName").value.trim() || "SimpleBidTools")];
+    if ($("bizContact").value.trim()) lines.push($("bizContact").value.trim());
+    if ($("custName").value.trim()) lines.push("Customer: " + $("custName").value.trim());
+    if ($("jobAddr").value.trim()) lines.push("Job: " + $("jobAddr").value.trim());
+    lines.push("Service: " + PRESETS[currentTrade].label + " · " + fmtDate($("jobDate").value));
+    lines.push("");
+    lines.push("Completed Tasks:");
+    done.forEach(function (t) { lines.push("✓ " + t.text); });
+    if ($("techNotes").value.trim()) { lines.push(""); lines.push("Notes: " + $("techNotes").value.trim()); }
+    var txt = lines.join("\n");
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { toast("Job summary copied!"); });
+    else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast("Job summary copied!"); }
+  }
+
+  $("unlockForm").addEventListener("submit", handleUnlock);
+  $("tryPreviewBtn").addEventListener("click", function () { showApp(true); });
+  $("enterKeyBtn").addEventListener("click", showGate);
+  $("pinBtn").addEventListener("click", function () { $("pinModal").hidden = false; });
+  $("closePinBtn").addEventListener("click", function () { $("pinModal").hidden = true; });
+  $("pinModal").addEventListener("click", function (e) { if (e.target === $("pinModal")) $("pinModal").hidden = true; });
+  $("addTaskBtn").addEventListener("click", function () { tasks.push({ text: "", done: true }); renderTasks(); updatePreview(); });
+  $("addPairBtn").addEventListener("click", function () { pairs.push({ caption: "Area " + (pairs.length + 1), before: "", after: "" }); renderPairs(); updatePreview(); });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  $("copyBtn").addEventListener("click", copySummary);
+  ["bizName","bizContact","custName","jobDate","jobAddr","techNotes"].forEach(function (id) { $(id).addEventListener("input", updatePreview); });
+
+  try {
+    var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+    if (sp.business) $("bizName").value = sp.business;
+    if (sp.contact) $("bizContact").value = sp.contact;
+  } catch (e) {}
+  $("jobDate").value = todayISO();
+  tasks = PRESETS[currentTrade].tasks.map(function (t) { return { text: t, done: true }; });
+  buildTrades(); renderTasks(); renderPairs(); updatePreview();
+
+  var acc = checkAccess();
+  if (isUnlocked() || acc) showApp(false); else showGate();
+})();
+</script>
+</body>
+</html>

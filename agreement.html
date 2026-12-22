@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimpleBidTools Pro · One-Page Service Agreement &amp; Waiver</title>
+<meta name="description" content="Create a clean one-page service agreement with deposit, cancellation policy, and damage waiver for local service jobs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimpleBidTools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0F172A; --navy-2: #1E293B;
+    --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5; --emerald-ink: #047857;
+    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC; --card: #FFFFFF;
+    --danger: #DC2626; --radius: 16px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 10px 26px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  .app-bar { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); padding-top: env(safe-area-inset-top); }
+  .app-bar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; }
+  .app-right { display: flex; align-items: center; gap: 8px; }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6EE7B7; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pro-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .pin-btn { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E2E8F0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+
+  .preview-banner { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 8px 16px; font-size: 13px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .preview-banner button, .preview-banner a { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none; cursor: pointer; }
+  .preview-banner button { background: var(--navy); color: #fff; border: 0; }
+  .preview-banner a { background: var(--emerald); color: #fff; }
+
+  .gate-wrap { max-width: 480px; margin: 40px auto; padding: 0 18px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px; box-shadow: var(--shadow); }
+  .gate-pill { display: inline-flex; background: var(--emerald-soft); color: var(--emerald-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .gate-card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--muted); }
+  .gate-msg { font-size: 13.5px; min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+  .gate-msg.err { color: var(--danger); }
+  .gate-msg.ok { color: var(--emerald-ink); }
+  .gate-links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .gate-links a { color: var(--emerald-ink); font-weight: 600; text-decoration: none; }
+  .gate-trust { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+  .gate-trust a { color: var(--navy); font-weight: 600; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 22px 18px 56px; }
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; color: var(--navy); }
+  .page-head p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy); }
+
+  .trade-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .trade-btn { padding: 8px 6px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; text-align: center; }
+  .trade-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #334155; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; font: inherit; font-size: 14.5px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+  textarea { resize: vertical; min-height: 78px; }
+
+  .clauses { display: flex; flex-direction: column; gap: 9px; }
+  .cl-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #F8FAFC; cursor: pointer; }
+  .cl-item input { width: 18px; height: 18px; accent-color: var(--emerald); margin-top: 2px; flex: none; }
+  .cl-item b { display: block; font-size: 13.5px; color: var(--navy); }
+  .cl-item span { display: block; font-size: 12px; color: var(--muted); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 14.5px; padding: 11px 16px; border-radius: 11px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; width: 100%; }
+  .btn-primary { background: var(--emerald); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,.25); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .toast { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--emerald-ink); min-height: 20px; text-align: center; }
+
+  /* Legal-style One-Page Agreement Preview */
+  .preview-sticky { position: sticky; top: 68px; }
+  .agr { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .agr-head { background: #0F172A; color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .agr-head h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; color: #fff; }
+  .agr-head .sub { font-size: 12px; color: #94A3B8; }
+  .agr-body { padding: 20px 24px 24px; font-size: 13px; color: #1E293B; line-height: 1.55; }
+  .agr-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; background: #F8FAFC; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; }
+  .agr-meta b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .agr-sec { margin-top: 12px; }
+  .agr-sec h3 { margin: 0 0 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--navy); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .agr-pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .agr-pay div { background: #F8FAFC; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+  .agr-pay span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .agr-pay strong { font-size: 14px; color: var(--navy); }
+  .agr-clauses { padding-left: 18px; margin: 6px 0 0; }
+  .agr-clauses li { margin-bottom: 5px; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; padding-top: 12px; border-top: 1.5px solid var(--navy); }
+  .sig-line { border-bottom: 1px solid #475569; height: 28px; margin-bottom: 4px; }
+  .sig-lbl { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+  .disclaimer { margin-top: 12px; font-size: 11px; color: #94A3B8; text-align: center; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; width: 100%; padding: 22px; }
+
+  @media (max-width: 920px) {
+    .grid { grid-template-columns: 1fr; }
+    .preview-sticky { position: static; }
+  }
+  @media (max-width: 560px) {
+    .trade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row2, .row3, .agr-pay, .sig-grid, .actions { grid-template-columns: 1fr; }
+    .app-bar-inner { padding: 9px 12px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .app-bar, .preview-banner, .page-head, .editor-col, .actions, .toast, .modal-bg { display: none !important; }
+    .wrap { padding: 0; max-width: 100%; }
+    .grid { display: block; }
+    .agr { border: 0; box-shadow: none; }
+    .agr-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="app-brand" href="./suite.html">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10B981"/><rect x="17" y="10" width="30" height="44" rx="5" fill="#0F172A"/><rect x="21" y="15" width="22" height="8" rx="2" fill="#34D399"/><circle cx="40" cy="41" r="6" fill="#10B981"/><path d="M37.5 41l1.8 1.8 3.2-3.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimpleBidTools</span>
+    </a>
+    <div class="app-right">
+      <span class="pro-badge"><i></i>Pro</span>
+      <button class="pin-btn" id="pinBtn" type="button">Pin to Home Screen</button>
+    </div>
+  </div>
+</header>
+
+<div class="preview-banner" id="previewBanner" hidden>
+  <span><strong>Preview Mode</strong> — Build and test your agreement. Unlock Pro once to remove this banner.</span>
+  <button type="button" id="enterKeyBtn">Enter License Key</button>
+  <a href="https://simplebidtools.gumroad.com/l/service-agreement" target="_blank" rel="noopener">Get Instant Access ($19) →</a>
+</div>
+
+<main class="gate-wrap" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-pill">SimpleBidTools Pro · Service Agreement &amp; Waiver</span>
+    <h1>Unlock Service Agreement Builder</h1>
+    <p class="sub">Enter your Gumroad license key (or Complete Bundle key) once to unlock printable one-page service agreements.</p>
+    <form id="unlockForm" novalidate>
+      <label class="f" for="licenseKey"><span>Gumroad license key</span>
+        <input type="text" id="licenseKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" id="unlockBtn" type="submit">Unlock App</button>
+        <button class="btn btn-ghost" id="tryPreviewBtn" type="button">Try Free Preview</button>
+      </div>
+      <div class="gate-msg" id="gateMsg"></div>
+    </form>
+    <div class="gate-links">
+      <a href="https://simplebidtools.gumroad.com/l/service-agreement" target="_blank" rel="noopener">Need a key? Get Service Agreement Builder ($19 one-time) →</a>
+      <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">Browse all SimpleBidTools apps →</a>
+      <a href="./index.html">← Back to Free Quote Demo</a>
+    </div>
+    <p class="gate-trust">Need help? Email <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a></p>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="page-head">
+    <h1>One-Page Service Agreement &amp; Waiver</h1>
+    <p>Protect your time and prevent misunderstandings with clear, plain-English job terms in under 60 seconds.</p>
+  </div>
+
+  <div class="grid">
+    <div class="editor-col">
+      <div class="card">
+        <h2>1. Trade Preset (Pre-fills Scope &amp; Liability Notes)</h2>
+        <div class="trade-grid" id="tradeBtns"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Provider, Customer &amp; Scope</h2>
+        <div class="row2">
+          <label class="f"><span>Business Name</span><input type="text" id="bizName" placeholder="e.g. Summit Home Services"></label>
+          <label class="f"><span>Phone / Email</span><input type="text" id="bizContact" placeholder="(555) 234-5678"></label>
+        </div>
+        <div class="row2" style="margin-top:10px;">
+          <label class="f"><span>Customer Name</span><input type="text" id="custName" placeholder="e.g. Jordan Miller"></label>
+          <label class="f"><span>Job Date</span><input type="date" id="jobDate"></label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Service Address</span>
+          <input type="text" id="jobAddr" placeholder="e.g. 742 Evergreen Terrace">
+        </label>
+        <label class="f" style="margin-top:10px;"><span>Scope of Work</span>
+          <textarea id="scopeText"></textarea>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>3. Pricing, Deposit &amp; Cancellation</h2>
+        <div class="row3">
+          <label class="f"><span>Total Price ($)</span><input type="number" id="totalPrice" min="0" step="1" value="320"></label>
+          <label class="f"><span>Deposit (%)</span><input type="number" id="depositPct" min="0" max="100" step="5" value="25"></label>
+          <label class="f"><span>Cancellation Notice</span>
+            <select id="cancelWin">
+              <option value="24 hours">24 Hours</option>
+              <option value="48 hours">48 Hours</option>
+              <option value="72 hours">72 Hours</option>
+            </select>
+          </label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Balance Due Timing</span>
+          <select id="balanceTiming">
+            <option value="Upon job completion">Upon job completion</option>
+            <option value="Within 7 days of completion">Within 7 days of completion</option>
+            <option value="Before work begins">Before work begins</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>4. Plain-English Protection Clauses</h2>
+        <div class="clauses">
+          <label class="cl-item"><input type="checkbox" id="clDamage" checked><div><b>Pre-existing damage &amp; fragile items waiver</b><span>Notes pre-existing wear, oxidation, loose fixtures, or unsecured fragile items.</span></div></label>
+          <label class="cl-item"><input type="checkbox" id="clAccess" checked><div><b>Property access, water/power &amp; pets</b><span>Customer provides clear access, working water/power if needed, and secures pets.</span></div></label>
+          <label class="cl-item"><input type="checkbox" id="clWeather" checked><div><b>Weather rescheduling clause</b><span>Allows safe rescheduling at no penalty for heavy rain, lightning, or freezing temps.</span></div></label>
+          <label class="cl-item"><input type="checkbox" id="clGuarantee" checked><div><b>24-hour satisfaction &amp; touch-up guarantee</b><span>Builds customer trust: report any missed spot within 24 hours for a free touch-up.</span></div></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-sticky">
+      <div class="agr">
+        <div class="agr-head">
+          <div>
+            <h2 id="pBiz">Your Business Name</h2>
+            <div class="sub" id="pContact">Service Agreement &amp; Work Authorization</div>
+          </div>
+          <div style="text-align:right;font-size:11.5px;color:#34D399;font-weight:800;letter-spacing:.08em;">SERVICE AGREEMENT</div>
+        </div>
+        <div class="agr-body">
+          <div class="agr-meta">
+            <div><b>Customer</b><span id="pCust">Customer Name</span><div id="pAddr" style="color:var(--muted);font-size:12px;"></div></div>
+            <div style="text-align:right;"><b>Scheduled Date</b><span id="pDate"></span><div id="pTrade" style="color:var(--muted);font-size:12px;"></div></div>
+          </div>
+
+          <div class="agr-sec">
+            <h3>1. Scope of Work</h3>
+            <div id="pScope" style="white-space:pre-wrap;"></div>
+          </div>
+
+          <div class="agr-sec">
+            <h3>2. Price, Deposit &amp; Payment Terms</h3>
+            <div class="agr-pay">
+              <div><span>Total Agreed</span><strong id="pTotal">$320.00</strong></div>
+              <div><span>Deposit (<span id="pDepPct">25</span>%)</span><strong id="pDepAmt">$80.00</strong></div>
+              <div><span>Balance Due</span><strong id="pBalAmt">$240.00</strong></div>
+            </div>
+            <p id="pPayLine" style="margin:6px 0 0;font-size:12.5px;color:#475569;"></p>
+          </div>
+
+          <div class="agr-sec">
+            <h3>3. Terms &amp; Authorization</h3>
+            <ul class="agr-clauses" id="pClauses"></ul>
+          </div>
+
+          <div class="sig-grid">
+            <div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl"><span>Customer Signature</span><span>Date</span></div>
+              <div class="sig-line" style="height:22px;"></div>
+              <div class="sig-lbl"><span>Printed Name</span></div>
+            </div>
+            <div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl"><span>Service Provider Signature</span><span>Date</span></div>
+            </div>
+          </div>
+          <div class="disclaimer">Plain-English service authorization template — not a substitute for local legal counsel.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="printBtn" type="button">Print / Save PDF Agreement</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy Text Summary</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="pinModal" hidden>
+  <div class="modal">
+    <h3>Pin to Home Screen</h3>
+    <p><strong>iPhone (Safari):</strong> Tap Share, then <em>Add to Home Screen</em>.</p>
+    <p><strong>Android (Chrome):</strong> Tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
+    <button class="btn btn-navy" id="closePinBtn" type="button">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ACCESS_TOKEN = "SBT-AGREE-2026";
+  var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+  var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+  var UNLOCK_KEY = "sbt_agree_unlocked";
+  var SHARED_KEY = "sbt_business_profile";
+
+  var PRESETS = {
+    cleaning: { label: "House Cleaning", scope: "Standard residential cleaning of agreed rooms, kitchen, bathrooms, and floors. Heavy biohazard, mold remediation, or moving heavy furniture is excluded unless agreed in writing.", damage: "Provider is not responsible for pre-existing surface wear, unsealed stone/wood, loose blinds, or unsecured fragile/heirloom items left in the work area." },
+    detailing: { label: "Mobile Detailing", scope: "Exterior hand wash, wheels/tires, interior vacuum, wipe-down, and glass cleaning for the agreed vehicle(s). Deep paint correction or biohazard removal quoted separately.", damage: "Provider is not responsible for pre-existing paint chips, failing clear coat, loose trim, or aftermarket electronics/wiring." },
+    lawn: { label: "Lawn Care", scope: "Mowing, string trimming, edging of paved borders, and blowing clippings from walkways for the agreed property.", damage: "Customer will clear toys, hoses, and pet waste prior to arrival. Provider is not responsible for unmarked shallow irrigation lines, invisible pet fences, or hidden debris." },
+    pressure: { label: "Pressure Washing", scope: "Exterior surface cleaning of agreed concrete, siding, or patio areas using trade-appropriate pressure and biodegradable detergents.", damage: "Provider is not responsible for pre-existing oxidized paint, loose mortar/caulk, water intrusion through unsealed doors/windows, or deeply set oil/rust stains that may lighten rather than vanish completely." },
+    handyman: { label: "Handyman", scope: "Completion of agreed residential repair/installation tasks. Any hidden structural, electrical, or plumbing issues discovered after opening walls/fixtures will be quoted separately before proceeding.", damage: "Provider is not responsible for pre-existing hidden defects, aged plumbing/electrical components, or non-standard prior installations." },
+    window: { label: "Window Cleaning", scope: "Interior and/or exterior glass cleaning, screen brushing, and sill wipe-down for the agreed window count.", damage: "Provider is not responsible for pre-existing glass scratches, broken thermal seals (fogged panes), sun-rotted screens, or painted-shut sashes." },
+    junk: { label: "Junk Removal", scope: "Safe removal and hauling of the agreed items from the designated loading area, followed by a broom sweep.", damage: "Customer confirms legal ownership of all items removed. Hazardous materials (paint, fuel, asbestos) are excluded unless specifically noted." },
+    painting: { label: "Interior Painting", scope: "Surface prep, masking, patching minor nail holes, and applying agreed paint coats to specified walls/trim.", damage: "Provider is not responsible for pre-existing drywall cracks, moisture/bleed-through stains requiring specialty primer, or exact color match to aged existing paint." },
+    carpet: { label: "Carpet Cleaning", scope: "Pre-treatment, hot-water extraction, and spot treatment of agreed carpeted rooms/stairs.", damage: "Permanent dye, bleach, or set-in pet stains may lighten rather than disappear completely. Provider is not responsible for pre-existing seam splits or loose backing." },
+    pool: { label: "Pool Service", scope: "Skimming, brushing, vacuuming, basket emptying, and water chemistry balancing for the agreed pool.", damage: "Provider is not responsible for pre-existing plaster staining, aging pumps/heaters/seals, or weather-related debris entering the pool after service." }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function money(n) { return "$" + (Number(n) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fmtDate(s) { if (!s) return ""; var p = s.split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : s; }
+
+  var currentTrade = "cleaning";
+
+  function isUnlocked() { return !!(lsGet("sbt_bundle_unlocked") || lsGet(UNLOCK_KEY)); }
+  function setUnlocked(m, k) { lsSet(UNLOCK_KEY, JSON.stringify({ ok: true, method: m, key: k || null, at: new Date().toISOString() })); }
+  function checkAccess() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("access")) {
+        var a = (params.get("access") || "").trim().toUpperCase();
+        var ok = false;
+        if (a === ACCESS_TOKEN || a === BUNDLE_TOKEN) {
+          if (a === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+          setUnlocked("access"); ok = true;
+        }
+        params.delete("access");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        if (ok) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showApp(preview) { $("gate").hidden = true; $("app").hidden = false; $("previewBanner").hidden = !preview; }
+  function showGate() { $("app").hidden = true; $("previewBanner").hidden = true; $("gate").hidden = false; }
+
+  function handleUnlock(e) {
+    if (e) e.preventDefault();
+    var key = ($("licenseKey").value || "").trim().toUpperCase();
+    var msg = $("gateMsg");
+    if (!key) { msg.textContent = "Please enter your license key."; msg.className = "gate-msg err"; return; }
+    if (key === ACCESS_TOKEN || key === BUNDLE_TOKEN || LICENSE_RE.test(key)) {
+      if (key === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+      setUnlocked(LICENSE_RE.test(key) ? "license" : "access", key);
+      msg.textContent = "Unlocked!"; msg.className = "gate-msg ok";
+      showApp(false);
+    } else {
+      msg.textContent = "Enter a valid Gumroad key (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX).";
+      msg.className = "gate-msg err";
+    }
+  }
+
+  function buildTrades() {
+    var box = $("tradeBtns"); box.innerHTML = "";
+    Object.keys(PRESETS).forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "trade-btn" + (k === currentTrade ? " active" : "");
+      b.textContent = PRESETS[k].label;
+      b.addEventListener("click", function () {
+        currentTrade = k;
+        $("scopeText").value = PRESETS[k].scope;
+        buildTrades(); update();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function saveShared() {
+    try {
+      var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+      sp.business = $("bizName").value.trim();
+      sp.contact = $("bizContact").value.trim();
+      lsSet(SHARED_KEY, JSON.stringify(sp));
+    } catch (e) {}
+  }
+
+  function getClauses() {
+    var list = [];
+    list.push("Cancellation & Rescheduling: Please provide at least " + $("cancelWin").value + " notice to reschedule or cancel. Late cancellations may forfeit the deposit.");
+    if ($("clDamage").checked) list.push("Pre-Existing Conditions & Fragile Items: " + PRESETS[currentTrade].damage);
+    if ($("clAccess").checked) list.push("Access & Utilities: Customer will provide clear access to the work area, working water/electricity if required, and keep pets safely secured during service.");
+    if ($("clWeather").checked) list.push("Weather: For exterior work, unsafe weather (lightning, heavy rain, freezing temperatures) allows either party to reschedule to the next open date at no fee.");
+    if ($("clGuarantee").checked) list.push("24-Hour Satisfaction Guarantee: If any agreed item is missed, notify us within 24 hours and we will return promptly for a complimentary touch-up.");
+    return list;
+  }
+
+  function update() {
+    var total = Math.max(0, parseFloat($("totalPrice").value) || 0);
+    var depPct = Math.min(100, Math.max(0, parseFloat($("depositPct").value) || 0));
+    var depAmt = total * depPct / 100;
+    var balAmt = Math.max(0, total - depAmt);
+
+    $("pBiz").textContent = $("bizName").value.trim() || "Your Business Name";
+    $("pContact").textContent = $("bizContact").value.trim() || "Service Agreement & Work Authorization";
+    $("pCust").textContent = $("custName").value.trim() || "Customer Name";
+    $("pAddr").textContent = $("jobAddr").value.trim();
+    $("pDate").textContent = fmtDate($("jobDate").value);
+    $("pTrade").textContent = PRESETS[currentTrade].label;
+    $("pScope").textContent = $("scopeText").value.trim() || PRESETS[currentTrade].scope;
+    $("pTotal").textContent = money(total);
+    $("pDepPct").textContent = depPct;
+    $("pDepAmt").textContent = money(depAmt);
+    $("pBalAmt").textContent = money(balAmt);
+    $("pPayLine").textContent = (depAmt > 0 ? "A " + money(depAmt) + " deposit reserves your appointment. " : "No deposit required. ") + "Remaining balance (" + money(balAmt) + ") is due: " + $("balanceTiming").value + ".";
+
+    var ul = $("pClauses"); ul.innerHTML = "";
+    getClauses().forEach(function (c) { var li = document.createElement("li"); li.textContent = c; ul.appendChild(li); });
+    saveShared();
+  }
+
+  function toast(m) { $("toast").textContent = m; setTimeout(function () { if ($("toast").textContent === m) $("toast").textContent = ""; }, 3000); }
+  function copyTextSummary() {
+    var total = Math.max(0, parseFloat($("totalPrice").value) || 0);
+    var depPct = Math.min(100, Math.max(0, parseFloat($("depositPct").value) || 0));
+    var depAmt = total * depPct / 100;
+    var lines = [
+      "SERVICE AGREEMENT — " + ($("bizName").value.trim() || "Service Provider"),
+      $("bizContact").value.trim(),
+      "Customer: " + ($("custName").value.trim() || "Customer") + ($("jobAddr").value.trim() ? " (" + $("jobAddr").value.trim() + ")" : ""),
+      "Service: " + PRESETS[currentTrade].label + " · Date: " + fmtDate($("jobDate").value),
+      "",
+      "Scope: " + ($("scopeText").value.trim() || PRESETS[currentTrade].scope),
+      "",
+      "Total: " + money(total) + " | Deposit (" + depPct + "%): " + money(depAmt) + " | Balance Due: " + $("balanceTiming").value,
+      ""
+    ].concat(getClauses().map(function (c) { return "- " + c; }));
+    lines.push("", "Reply APPROVED to confirm these terms and lock in your appointment.");
+    var txt = lines.filter(function (x, i) { return i === 1 ? !!x : true; }).join("\n");
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { toast("Agreement summary copied!"); });
+    else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast("Agreement summary copied!"); }
+  }
+
+  $("unlockForm").addEventListener("submit", handleUnlock);
+  $("tryPreviewBtn").addEventListener("click", function () { showApp(true); });
+  $("enterKeyBtn").addEventListener("click", showGate);
+  $("pinBtn").addEventListener("click", function () { $("pinModal").hidden = false; });
+  $("closePinBtn").addEventListener("click", function () { $("pinModal").hidden = true; });
+  $("pinModal").addEventListener("click", function (e) { if (e.target === $("pinModal")) $("pinModal").hidden = true; });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  $("copyBtn").addEventListener("click", copyTextSummary);
+  ["bizName","bizContact","custName","jobDate","jobAddr","scopeText","totalPrice","depositPct","cancelWin","balanceTiming","clDamage","clAccess","clWeather","clGuarantee"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+
+  try {
+    var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+    if (sp.business) $("bizName").value = sp.business;
+    if (sp.contact) $("bizContact").value = sp.contact;
+  } catch (e) {}
+  $("jobDate").value = todayISO();
+  $("scopeText").value = PRESETS[currentTrade].scope;
+  buildTrades(); update();
+
+  var acc = checkAccess();
+  if (isUnlocked() || acc) showApp(false); else showGate();
+})();
+</script>
+</body>
+</html>

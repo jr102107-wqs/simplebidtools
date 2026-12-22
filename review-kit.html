@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimpleBidTools Pro · Google Review &amp; Follow-Up Text Builder</title>
+<meta name="description" content="Turn finished jobs into 5-star Google reviews and repeat bookings with one-tap SMS templates and a printable review QR card.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimpleBidTools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0F172A; --navy-2: #1E293B;
+    --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5; --emerald-ink: #047857;
+    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC; --card: #FFFFFF;
+    --danger: #DC2626; --gold: #F59E0B; --radius: 16px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 10px 26px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  .app-bar { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); padding-top: env(safe-area-inset-top); }
+  .app-bar-inner { max-width: 1140px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; }
+  .app-right { display: flex; align-items: center; gap: 8px; }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6EE7B7; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pro-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .pin-btn { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E2E8F0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+
+  .preview-banner { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 8px 16px; font-size: 13px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .preview-banner button, .preview-banner a { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none; cursor: pointer; }
+  .preview-banner button { background: var(--navy); color: #fff; border: 0; }
+  .preview-banner a { background: var(--emerald); color: #fff; }
+
+  .gate-wrap { max-width: 480px; margin: 40px auto; padding: 0 18px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px; box-shadow: var(--shadow); }
+  .gate-pill { display: inline-flex; background: var(--emerald-soft); color: var(--emerald-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .gate-card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--muted); }
+  .gate-msg { font-size: 13.5px; min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+  .gate-msg.err { color: var(--danger); }
+  .gate-msg.ok { color: var(--emerald-ink); }
+  .gate-links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .gate-links a { color: var(--emerald-ink); font-weight: 600; text-decoration: none; }
+  .gate-trust { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+  .gate-trust a { color: var(--navy); font-weight: 600; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 22px 18px 56px; }
+  .page-head { margin-bottom: 18px; }
+  .page-head h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; color: var(--navy); }
+  .page-head p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; justify-content: space-between; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #334155; }
+  input[type="text"], input[type="url"] {
+    width: 100%; font: inherit; font-size: 14.5px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab { border: 1.5px solid var(--line); background: #fff; color: #334155; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .tpl-list { display: flex; flex-direction: column; gap: 12px; }
+  .tpl { border: 1.5px solid var(--line); border-radius: 14px; padding: 15px 16px; background: #F8FAFC; }
+  .tpl-title { font-size: 13px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .tpl-body { font-size: 14.5px; color: #1E293B; white-space: pre-wrap; margin: 0 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .tpl-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font: inherit; font-weight: 700; font-size: 13.5px; padding: 9px 14px; border-radius: 10px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-primary:hover { background: var(--emerald-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .btn-full { width: 100%; padding: 11px 16px; font-size: 14.5px; }
+  .toast { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--emerald-ink); min-height: 20px; text-align: center; }
+
+  /* Printable QR Card */
+  .qr-sticky { position: sticky; top: 68px; }
+  .qr-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); text-align: center; }
+  .qr-head { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 22px 20px 18px; }
+  .qr-stars { color: #FBBF24; font-size: 24px; letter-spacing: 3px; margin-bottom: 6px; }
+  .qr-head h3 { margin: 0; font-size: 20px; font-weight: 800; }
+  .qr-head p { margin: 4px 0 0; font-size: 13.5px; color: #CBD5E1; }
+  .qr-body { padding: 22px 20px 24px; }
+  .qr-box { display: inline-flex; padding: 14px; background: #fff; border: 2px solid #0F172A; border-radius: 16px; box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+  .qr-box svg { display: block; width: 196px; height: 196px; }
+  .qr-biz { margin-top: 14px; font-size: 18px; font-weight: 800; color: var(--navy); }
+  .qr-sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .qr-url { margin-top: 8px; font-size: 11.5px; color: var(--emerald-ink); font-weight: 600; word-break: break-all; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; width: 100%; padding: 22px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .qr-sticky { position: static; }
+  }
+  @media (max-width: 520px) {
+    .row2 { grid-template-columns: 1fr; }
+    .app-bar-inner { padding: 9px 12px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .app-bar, .preview-banner, .page-head, .editor-col, .qr-actions, .toast, .modal-bg { display: none !important; }
+    .wrap { padding: 0; max-width: 420px; margin: 24px auto; }
+    .grid { display: block; }
+    .qr-card { border: 2px solid #0F172A; box-shadow: none; }
+    .qr-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="app-brand" href="./suite.html">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10B981"/><rect x="17" y="10" width="30" height="44" rx="5" fill="#0F172A"/><rect x="21" y="15" width="22" height="8" rx="2" fill="#34D399"/><circle cx="40" cy="41" r="6" fill="#10B981"/><path d="M37.5 41l1.8 1.8 3.2-3.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimpleBidTools</span>
+    </a>
+    <div class="app-right">
+      <span class="pro-badge"><i></i>Pro</span>
+      <button class="pin-btn" id="pinBtn" type="button">Pin to Home Screen</button>
+    </div>
+  </div>
+</header>
+
+<div class="preview-banner" id="previewBanner" hidden>
+  <span><strong>Preview Mode</strong> — Try all 12 SMS templates &amp; QR card. Unlock Pro once to remove this banner.</span>
+  <button type="button" id="enterKeyBtn">Enter License Key</button>
+  <a href="https://simplebidtools.gumroad.com/l/review-kit" target="_blank" rel="noopener">Get Instant Access ($15) →</a>
+</div>
+
+<main class="gate-wrap" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-pill">SimpleBidTools Pro · Google Review &amp; Follow-Up Builder</span>
+    <h1>Unlock Review &amp; Follow-Up Builder</h1>
+    <p class="sub">Enter your Gumroad license key (or Complete Bundle key) once to unlock all 12 templates and the printable QR card.</p>
+    <form id="unlockForm" novalidate>
+      <label class="f" for="licenseKey"><span>Gumroad license key</span>
+        <input type="text" id="licenseKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary btn-full" id="unlockBtn" type="submit">Unlock App</button>
+        <button class="btn btn-ghost btn-full" id="tryPreviewBtn" type="button">Try Free Preview</button>
+      </div>
+      <div class="gate-msg" id="gateMsg"></div>
+    </form>
+    <div class="gate-links">
+      <a href="https://simplebidtools.gumroad.com/l/review-kit" target="_blank" rel="noopener">Need a key? Get Review &amp; Follow-Up Builder ($15 one-time) →</a>
+      <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">Browse all SimpleBidTools apps →</a>
+      <a href="./index.html">← Back to Free Quote Demo</a>
+    </div>
+    <p class="gate-trust">Need help? Email <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a></p>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="page-head">
+    <h1>Google Review &amp; Follow-Up Text Builder</h1>
+    <p>Save your Google review link once, tap any ready-made SMS, and turn every happy job into 5-star reviews and repeat bookings.</p>
+  </div>
+
+  <div class="grid">
+    <div class="editor-col">
+      <div class="card">
+        <h2>Your Details <span style="font-size:11.5px;font-weight:600;color:var(--emerald-ink)">Auto-saved</span></h2>
+        <div class="row2">
+          <label class="f"><span>Business Name</span><input type="text" id="bizName" placeholder="e.g. Summit Clean Co."></label>
+          <label class="f"><span>Your First Name (optional)</span><input type="text" id="ownerName" placeholder="e.g. Mike"></label>
+        </div>
+        <div class="row2" style="margin-top:10px;">
+          <label class="f"><span>Customer First Name</span><input type="text" id="custName" placeholder="e.g. Sarah"></label>
+          <label class="f"><span>Service Performed</span><input type="text" id="serviceName" placeholder="e.g. deep clean / driveway wash"></label>
+        </div>
+        <label class="f" style="margin-top:10px;"><span>Your Google Review Link</span>
+          <input type="url" id="reviewLink" placeholder="https://g.page/r/your-business/review">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>12 Ready-to-Send Messages</h2>
+        <div class="tabs" id="tabs"></div>
+        <div class="tpl-list" id="tplList"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+
+    <div class="qr-sticky">
+      <div class="qr-card">
+        <div class="qr-head">
+          <div class="qr-stars">★★★★★</div>
+          <h3>Loved Our Work?</h3>
+          <p>Point your phone camera below to leave a quick Google review!</p>
+        </div>
+        <div class="qr-body">
+          <div class="qr-box" id="qrBox" aria-label="Scannable Google Review QR Code"></div>
+          <div class="qr-biz" id="pBiz">Your Business Name</div>
+          <div class="qr-sub">Takes 20 seconds — thank you for supporting local!</div>
+          <div class="qr-url" id="pUrl">https://g.page/r/your-business/review</div>
+        </div>
+      </div>
+      <div class="qr-actions" style="margin-top:12px;">
+        <button class="btn btn-navy btn-full" id="printBtn" type="button">Print Review QR Card</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="pinModal" hidden>
+  <div class="modal">
+    <h3>Pin to Home Screen</h3>
+    <p><strong>iPhone (Safari):</strong> Tap Share, then <em>Add to Home Screen</em>.</p>
+    <p><strong>Android (Chrome):</strong> Tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
+    <button class="btn btn-navy btn-full" id="closePinBtn" type="button">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ACCESS_TOKEN = "SBT-REVIEW-2026";
+  var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+  var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+  var UNLOCK_KEY = "sbt_review_unlocked";
+  var SHARED_KEY = "sbt_business_profile";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function isUnlocked() { return !!(lsGet("sbt_bundle_unlocked") || lsGet(UNLOCK_KEY)); }
+  function setUnlocked(m, k) { lsSet(UNLOCK_KEY, JSON.stringify({ ok: true, method: m, key: k || null, at: new Date().toISOString() })); }
+  function checkAccess() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("access")) {
+        var a = (params.get("access") || "").trim().toUpperCase();
+        var ok = false;
+        if (a === ACCESS_TOKEN || a === BUNDLE_TOKEN) {
+          if (a === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+          setUnlocked("access"); ok = true;
+        }
+        params.delete("access");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        if (ok) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showApp(preview) { $("gate").hidden = true; $("app").hidden = false; $("previewBanner").hidden = !preview; }
+  function showGate() { $("app").hidden = true; $("previewBanner").hidden = true; $("gate").hidden = false; }
+
+  function handleUnlock(e) {
+    if (e) e.preventDefault();
+    var key = ($("licenseKey").value || "").trim().toUpperCase();
+    var msg = $("gateMsg");
+    if (!key) { msg.textContent = "Please enter your license key."; msg.className = "gate-msg err"; return; }
+    if (key === ACCESS_TOKEN || key === BUNDLE_TOKEN || LICENSE_RE.test(key)) {
+      if (key === BUNDLE_TOKEN) lsSet("sbt_bundle_unlocked", "1");
+      setUnlocked(LICENSE_RE.test(key) ? "license" : "access", key);
+      msg.textContent = "Unlocked!"; msg.className = "gate-msg ok";
+      showApp(false);
+    } else {
+      msg.textContent = "Enter a valid Gumroad key (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX).";
+      msg.className = "gate-msg err";
+    }
+  }
+
+  /* ===== Standards-compliant ISO/IEC 18004 QR Code Generator (Byte Mode, ECC L) ===== */
+  var QR = (function () {
+    var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    for (var i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+    function gfMul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
+    function rsPoly(deg) {
+      var p = [1];
+      for (var i = 0; i < deg; i++) {
+        var next = new Array(p.length + 1).fill(0);
+        for (var j = 0; j < p.length; j++) { next[j] ^= p[j]; next[j + 1] ^= gfMul(p[j], EXP[i]); }
+        p = next;
+      }
+      return p;
+    }
+    function rsEncode(data, ecLen) {
+      var gen = rsPoly(ecLen), out = data.slice();
+      for (var i = 0; i < ecLen; i++) out.push(0);
+      for (var i = 0; i < data.length; i++) {
+        var c = out[i];
+        if (c) for (var j = 1; j < gen.length; j++) out[i + j] ^= gfMul(gen[j], c);
+      }
+      return out.slice(data.length);
+    }
+    // Versions 1-8, Level L: [totalCodewords, ecPerBlock, numBlocks, alignmentCenters]
+    var VERS = [
+      null,
+      [26, 7, 1, []],
+      [44, 10, 1, [6, 18]],
+      [70, 15, 1, [6, 22]],
+      [100, 20, 1, [6, 26]],
+      [134, 26, 1, [6, 30]],
+      [172, 18, 2, [6, 34]],
+      [196, 20, 2, [6, 22, 38]],
+      [242, 24, 2, [6, 24, 42]]
+    ];
+    function encode(text) {
+      var bytes = Array.from(new TextEncoder().encode(text));
+      var ver = 1;
+      for (; ver <= 8; ver++) {
+        var cap = VERS[ver][0] - VERS[ver][1] * VERS[ver][2];
+        if (bytes.length + 2 <= cap) break;
+      }
+      if (ver > 8) { bytes = bytes.slice(0, 190); ver = 8; }
+      var spec = VERS[ver], totalCW = spec[0], ecPer = spec[1], blocks = spec[2], aligns = spec[3];
+      var dataCap = totalCW - ecPer * blocks;
+      var bits = [];
+      function pushBits(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+      pushBits(4, 4); // Byte mode
+      pushBits(bytes.length, 8);
+      bytes.forEach(function (b) { pushBits(b, 8); });
+      pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      var data = [];
+      for (var i = 0; i < bits.length; i += 8) {
+        var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; data.push(b);
+      }
+      var pad = [0xEC, 0x11], pi = 0;
+      while (data.length < dataCap) { data.push(pad[pi]); pi ^= 1; }
+
+      var blkData = [], blkEc = [], off = 0;
+      var baseLen = Math.floor(dataCap / blocks), extra = dataCap % blocks;
+      for (var b = 0; b < blocks; b++) {
+        var len = baseLen + (b >= blocks - extra ? 1 : 0);
+        var slice = data.slice(off, off + len); off += len;
+        blkData.push(slice); blkEc.push(rsEncode(slice, ecPer));
+      }
+      var finalCW = [];
+      for (var i = 0; i < baseLen + 1; i++) for (var b = 0; b < blocks; b++) if (i < blkData[b].length) finalCW.push(blkData[b][i]);
+      for (var i = 0; i < ecPer; i++) for (var b = 0; b < blocks; b++) finalCW.push(blkEc[b][i]);
+
+      var size = ver * 4 + 17;
+      var mat = Array.from({ length: size }, function () { return new Int8Array(size).fill(-1); });
+      var isFn = Array.from({ length: size }, function () { return new Uint8Array(size); });
+      function setFn(r, c, v) { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v; isFn[r][c] = 1; } }
+      function finder(r0, c0) {
+        for (var r = -1; r <= 7; r++) for (var c = -1; c <= 7; c++) {
+          var v = (r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))) ? 1 : 0;
+          setFn(r0 + r, c0 + c, v);
+        }
+      }
+      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+      for (var i = 8; i < size - 8; i++) { setFn(6, i, i % 2 === 0 ? 1 : 0); setFn(i, 6, i % 2 === 0 ? 1 : 0); }
+      for (var a = 0; a < aligns.length; a++) for (var b = 0; b < aligns.length; b++) {
+        var ar = aligns[a], ac = aligns[b];
+        if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+        for (var r = -2; r <= 2; r++) for (var c = -2; c <= 2; c++) {
+          setFn(ar + r, ac + c, (Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0)) ? 1 : 0);
+        }
+      }
+      setFn(size - 8, 8, 1);
+      // Reserve format areas
+      for (var i = 0; i < 9; i++) { if (!isFn[8][i]) setFn(8, i, 0); if (!isFn[i][8]) setFn(i, 8, 0); }
+      for (var i = 0; i < 8; i++) { setFn(8, size - 1 - i, 0); setFn(size - 1 - i, 8, 0); }
+      // Reserve version info if ver >= 7
+      if (ver >= 7) {
+        var vInfo = ver === 7 ? 0x07C94 : 0x085BC;
+        for (var i = 0; i < 18; i++) {
+          var bit = (vInfo >> i) & 1;
+          var r = Math.floor(i / 3), c = size - 11 + (i % 3);
+          setFn(r, c, bit); setFn(c, r, bit);
+        }
+      }
+      // Place data bits (mask 0: (r + c) % 2 === 0)
+      var bitIdx = 0, totalBits = finalCW.length * 8, up = true;
+      for (var col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (var step = 0; step < size; step++) {
+          var row = up ? size - 1 - step : step;
+          for (var dx = 0; dx < 2; dx++) {
+            var cc = col - dx;
+            if (!isFn[row][cc]) {
+              var bit = bitIdx < totalBits ? (finalCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
+              bitIdx++;
+              mat[row][cc] = ((row + cc) % 2 === 0) ? (bit ^ 1) : bit;
+            }
+          }
+        }
+        up = !up;
+      }
+      // Format info for ECC Level L (01), Mask 0 (000) -> 0x77C4 (111011111000100)
+      var fmt = 0x77C4;
+      var f1 = [0,1,2,3,4,5,7,8], f2 = [size-1,size-2,size-3,size-4,size-5,size-6,size-7,size-8];
+      for (var i = 0; i < 15; i++) {
+        var bit = (fmt >> i) & 1;
+        if (i < 6) mat[i][8] = bit;
+        else if (i < 8) mat[i + 1][8] = bit;
+        else mat[size - 15 + i][8] = bit;
+        if (i < 8) mat[8][size - 1 - i] = bit;
+        else if (i < 9) mat[8][15 - i] = bit;
+        else mat[8][14 - i] = bit;
+      }
+      return mat;
+    }
+    function toSVG(text) {
+      var m = encode(text), n = m.length, q = 3, s = n + q * 2;
+      var d = [];
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m[r][c] === 1) d.push("M" + (c + q) + "," + (r + q) + "h1v1h-1z");
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" shape-rendering="crispEdges"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d.join("") + '" fill="#0F172A"/></svg>';
+    }
+    return { toSVG: toSVG };
+  })();
+
+  var CATEGORIES = [
+    {
+      id: "after", label: "Right After the Job",
+      items: [
+        { title: "Warm & Short", body: "Hi {cust}! Thanks for having {biz} out for your {svc} today. If you're happy with how everything turned out, a quick Google review means the world to a small local business: {link} — Thanks again, {sign}" },
+        { title: "Photo Follow-Up", body: "Hey {cust}, it was great taking care of your {svc} today! Everything looked awesome when we wrapped up. If you have 20 seconds, would you mind dropping a quick review here? {link} — {sign}" },
+        { title: "VIP Thank You", body: "Thank you so much for trusting {biz} with your {svc}, {cust}! Reviews from neighbors like you are how we grow. Here's our direct link if you'd like to share your experience: {link}" }
+      ]
+    },
+    {
+      id: "nudge", label: "3-Day Gentle Nudge",
+      items: [
+        { title: "Friendly Check-In", body: "Hi {cust}, just checking in a few days after your {svc} to make sure you're still 100% happy with it! If so, we'd truly appreciate a quick 5-star review here: {link} — {sign}" },
+        { title: "Zero-Pressure Ask", body: "Hey {cust}! Hope you're enjoying the fresh {svc}. No rush at all, just popping our Google review link here in case you had a spare moment this week: {link} — Thanks, {sign}" },
+        { title: "Local Support Note", body: "Hi {cust}, thanks again for choosing {biz}! One short sentence on Google helps local homeowners find us. Here's the direct link: {link} — Appreciate you!" }
+      ]
+    },
+    {
+      id: "repeat", label: "Repeat Booking & Seasonal",
+      items: [
+        { title: "Recurring Spot Offer", body: "Hi {cust}! It's {sign} from {biz}. We're putting together our schedule for next month — want me to save your spot for a recurring {svc} so you don't have to think about it?" },
+        { title: "Seasonal Refresh", body: "Hey {cust}, hope all is well! It's been a little while since your last {svc} with {biz}. We have a couple openings next week if you'd like a quick refresh — just reply YES and I'll text times." },
+        { title: "Loyalty Priority", body: "Hi {cust}! As a past {biz} client, you always get first pick on our calendar. Let me know anytime you need another {svc} and we'll get you right in. — {sign}" }
+      ]
+    },
+    {
+      id: "referral", label: "Referral & Neighbor Ask",
+      items: [
+        { title: "Neighbor Shoutout", body: "Hi {cust}! Thanks again for having {biz} out for your {svc}. If any of your neighbors ask who did the work, feel free to share my number — we'd love to take care of them too! — {sign}" },
+        { title: "Friend Discount", body: "Hey {cust}! We love working with great clients like you. If you refer a friend or neighbor for a {svc}, I'll take $20 off your next visit with {biz} as a thank-you!" },
+        { title: "Community Group", body: "Hi {cust}, so glad you loved your {svc}! If you ever see someone in the neighborhood group looking for a reliable local pro, we'd be honored if you tagged {biz}. Here's our review link too: {link}" }
+      ]
+    }
+  ];
+
+  var activeCat = "after";
+
+  function fillTemplate(str) {
+    var biz = $("bizName").value.trim() || "our team";
+    var owner = $("ownerName").value.trim();
+    var cust = $("custName").value.trim() || "there";
+    var svc = $("serviceName").value.trim() || "service";
+    var link = $("reviewLink").value.trim() || "https://g.page/r/your-business/review";
+    var sign = owner || biz;
+    return str.replace(/\{biz\}/g, biz).replace(/\{cust\}/g, cust).replace(/\{svc\}/g, svc).replace(/\{link\}/g, link).replace(/\{sign\}/g, sign);
+  }
+
+  function toast(m) { $("toast").textContent = m; setTimeout(function () { if ($("toast").textContent === m) $("toast").textContent = ""; }, 2800); }
+  function copyMsg(t) {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast("Copied! Paste into your messages."); });
+    else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast("Copied!"); }
+  }
+
+  function renderTabs() {
+    var box = $("tabs"); box.innerHTML = "";
+    CATEGORIES.forEach(function (c) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tab" + (c.id === activeCat ? " active" : "");
+      b.textContent = c.label;
+      b.addEventListener("click", function () { activeCat = c.id; renderTabs(); renderTemplates(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderTemplates() {
+    var cat = CATEGORIES.find(function (c) { return c.id === activeCat; }) || CATEGORIES[0];
+    var box = $("tplList"); box.innerHTML = "";
+    cat.items.forEach(function (it) {
+      var msg = fillTemplate(it.body);
+      var card = document.createElement("div"); card.className = "tpl";
+      var t = document.createElement("div"); t.className = "tpl-title"; t.textContent = it.title;
+      var body = document.createElement("div"); body.className = "tpl-body"; body.textContent = msg;
+      var btns = document.createElement("div"); btns.className = "tpl-btns";
+      var cBtn = document.createElement("button"); cBtn.type = "button"; cBtn.className = "btn btn-primary"; cBtn.textContent = "Copy Text";
+      cBtn.addEventListener("click", function () { copyMsg(msg); });
+      var sBtn = document.createElement("a"); sBtn.className = "btn btn-ghost"; sBtn.textContent = "Open in SMS";
+      sBtn.href = "sms:?body=" + encodeURIComponent(msg);
+      btns.append(cBtn, sBtn);
+      card.append(t, body, btns); box.appendChild(card);
+    });
+  }
+
+  function saveShared() {
+    try {
+      var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+      sp.business = $("bizName").value.trim();
+      sp.ownerName = $("ownerName").value.trim();
+      sp.reviewLink = $("reviewLink").value.trim();
+      lsSet(SHARED_KEY, JSON.stringify(sp));
+    } catch (e) {}
+  }
+
+  function updateAll() {
+    var biz = $("bizName").value.trim() || "Your Business Name";
+    var url = $("reviewLink").value.trim() || "https://g.page/r/your-business/review";
+    $("pBiz").textContent = biz;
+    $("pUrl").textContent = url;
+    $("qrBox").innerHTML = QR.toSVG(url);
+    renderTemplates();
+    saveShared();
+  }
+
+  $("unlockForm").addEventListener("submit", handleUnlock);
+  $("tryPreviewBtn").addEventListener("click", function () { showApp(true); });
+  $("enterKeyBtn").addEventListener("click", showGate);
+  $("pinBtn").addEventListener("click", function () { $("pinModal").hidden = false; });
+  $("closePinBtn").addEventListener("click", function () { $("pinModal").hidden = true; });
+  $("pinModal").addEventListener("click", function (e) { if (e.target === $("pinModal")) $("pinModal").hidden = true; });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  ["bizName","ownerName","custName","serviceName","reviewLink"].forEach(function (id) { $(id).addEventListener("input", updateAll); });
+
+  try {
+    var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+    if (sp.business) $("bizName").value = sp.business;
+    if (sp.ownerName) $("ownerName").value = sp.ownerName;
+    if (sp.reviewLink) $("reviewLink").value = sp.reviewLink;
+  } catch (e) {}
+  renderTabs();
+  updateAll();
+
+  var acc = checkAccess();
+  if (isUnlocked() || acc) showApp(false); else showGate();
+})();
+</script>
+</body>
+</html>

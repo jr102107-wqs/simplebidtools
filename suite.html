@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimpleBidTools Complete Suite · All 5 Pro Tools</title>
+<meta name="description" content="One-tap access to all 5 SimpleBidTools Pro web apps for local service businesses.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SimpleBidTools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2310B981'/%3E%3Crect x='21' y='14' width='22' height='9' rx='2' fill='%230F172A'/%3E%3Ccircle cx='40' cy='42' r='5.5' fill='%230F172A' stroke='%236EE7B7' stroke-width='1.2'/%3E%3Cpath d='M37.5 42l1.8 1.8 3.2-3.6' fill='none' stroke='%2334D399' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0F172A; --navy-2: #1E293B;
+    --emerald: #10B981; --emerald-dark: #059669; --emerald-soft: #ECFDF5; --emerald-ink: #047857;
+    --ink: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F8FAFC; --card: #FFFFFF;
+    --danger: #DC2626; --radius: 18px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 12px 28px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  .app-bar { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.25); padding-top: env(safe-area-inset-top); }
+  .app-bar-inner { max-width: 1060px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; }
+  .app-right { display: flex; align-items: center; gap: 8px; }
+  .pro-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #6EE7B7; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pro-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .pin-btn { border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E2E8F0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+
+  .gate-wrap { max-width: 490px; margin: 40px auto; padding: 0 18px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px; box-shadow: var(--shadow); }
+  .gate-pill { display: inline-flex; background: var(--emerald-soft); color: var(--emerald-ink); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; color: var(--navy); }
+  .gate-card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--muted); }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #334155; }
+  input[type="text"] { width: 100%; font: inherit; font-size: 14.5px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+  .gate-msg { font-size: 13.5px; min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+  .gate-msg.err { color: var(--danger); }
+  .gate-msg.ok { color: var(--emerald-ink); }
+  .gate-links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .gate-links a { color: var(--emerald-ink); font-weight: 600; text-decoration: none; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 18px 60px; }
+  .hero { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff; border-radius: 22px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 18px 40px rgba(15,23,42,.16); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.18); border: 1px solid rgba(52,211,153,.45); color: #6EE7B7; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .hero h1 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+  .hero p { margin: 6px 0 0; color: #CBD5E1; font-size: 15px; max-width: 560px; }
+
+  .profile-bar { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .profile-bar h2 { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; color: var(--navy); display: flex; align-items: center; justify-content: space-between; }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tool-card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
+  .tool-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+  .tool-top { display: flex; align-items: center; gap: 12px; }
+  .tool-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--emerald-soft); color: var(--emerald-ink); display: flex; align-items: center; justify-content: center; flex: none; }
+  .tool-card h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy); }
+  .tool-card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 11px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; width: 100%; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-primary:hover { background: var(--emerald-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+
+  .foot { margin-top: 28px; text-align: center; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--emerald-ink); font-weight: 700; text-decoration: none; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; width: 100%; padding: 22px; }
+
+  @media (max-width: 480px) {
+    .app-bar-inner { padding: 9px 12px; gap: 6px; }
+    .app-brand { font-size: 14.5px; gap: 7px; }
+    .pin-btn { padding: 4px 8px; font-size: 11.5px; }
+  }
+  @media (max-width: 720px) {
+    .tools-grid, .profile-grid { grid-template-columns: 1fr; }
+    .hero { padding: 22px 20px; }
+    .hero h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <a class="app-brand" href="./suite.html">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10B981"/><rect x="17" y="10" width="30" height="44" rx="5" fill="#0F172A"/><rect x="21" y="15" width="22" height="8" rx="2" fill="#34D399"/><circle cx="40" cy="41" r="6" fill="#10B981"/><path d="M37.5 41l1.8 1.8 3.2-3.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimpleBidTools</span>
+    </a>
+    <div class="app-right">
+      <span class="pro-badge"><i></i>Suite</span>
+      <button class="pin-btn" id="pinBtn" type="button">Pin to Home Screen</button>
+    </div>
+  </div>
+</header>
+
+<main class="gate-wrap" id="gate" hidden>
+  <div class="gate-card">
+    <span class="gate-pill">SimpleBidTools Complete Bundle · All 5 Pro Tools</span>
+    <h1>Unlock the Complete Suite</h1>
+    <p class="sub">Enter your Complete Bundle license key from Gumroad once to unlock all 5 SimpleBidTools web apps on this device.</p>
+    <form id="unlockForm" novalidate>
+      <label class="f" for="licenseKey"><span>Gumroad license key</span>
+        <input type="text" id="licenseKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" id="unlockBtn" type="submit">Unlock All 5 Tools</button>
+        <button class="btn btn-ghost" id="tryPreviewBtn" type="button">Preview Suite Hub</button>
+      </div>
+      <div class="gate-msg" id="gateMsg"></div>
+    </form>
+    <div class="gate-links">
+      <a href="https://simplebidtools.gumroad.com/l/complete-bundle" target="_blank" rel="noopener">Get the Complete 5-Tool Bundle ($49 — Save $52) →</a>
+      <a href="./index.html">← Back to Free Quote Calculator Demo</a>
+    </div>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <section class="hero">
+    <div>
+      <span class="hero-tag">All 5 Pro Tools Unlocked</span>
+      <h1>SimpleBidTools Complete Suite</h1>
+      <p>Quote, agree, complete, invoice, and collect 5-star reviews — all from your phone browser with zero monthly fees.</p>
+    </div>
+  </section>
+
+  <section class="profile-bar">
+    <h2>Shared Business Info <span style="font-size:12px;font-weight:600;color:var(--emerald-ink);">Auto-fills across all 5 tools</span></h2>
+    <div class="profile-grid">
+      <label class="f"><span>Business Name</span><input type="text" id="bizName" placeholder="e.g. Summit Home Services"></label>
+      <label class="f"><span>Phone or Email</span><input type="text" id="bizContact" placeholder="(555) 234-5678 · hello@company.com"></label>
+    </div>
+  </section>
+
+  <section class="tools-grid">
+    <article class="tool-card">
+      <div class="tool-top">
+        <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg></div>
+        <h3>Quote &amp; Pricing Calculator</h3>
+      </div>
+      <p>10 local-service trade presets, hidden profit-margin sanity check, and shareable customer quote links.</p>
+      <a class="btn btn-primary" href="./app.html?access=SBT-BUNDLE-2026">Open Quote Calculator →</a>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-top">
+        <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
+        <h3>Simple Invoice &amp; Receipt Maker</h3>
+      </div>
+      <p>Branded invoices and PAID receipts with Venmo, Zelle &amp; Cash App handles plus shareable customer links.</p>
+      <a class="btn btn-primary" href="./invoice.html?access=SBT-BUNDLE-2026">Open Invoice &amp; Receipt Maker →</a>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-top">
+        <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>Before/After Job Report &amp; Checklist</h3>
+      </div>
+      <p>Check off finished tasks across 10 trades, attach before/after photos, and save clean proof-of-work PDFs.</p>
+      <a class="btn btn-primary" href="./job-report.html?access=SBT-BUNDLE-2026">Open Job Report &amp; Checklist →</a>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-top">
+        <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Google Review &amp; Follow-Up Builder</h3>
+      </div>
+      <p>12 one-tap SMS templates for reviews, repeat bookings &amp; referrals, plus a printable scannable QR card.</p>
+      <a class="btn btn-primary" href="./review-kit.html?access=SBT-BUNDLE-2026">Open Review &amp; Follow-Up Builder →</a>
+    </article>
+
+    <article class="tool-card" style="grid-column: 1 / -1;">
+      <div class="tool-top">
+        <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <h3>One-Page Service Agreement &amp; Waiver</h3>
+      </div>
+      <p>Plain-English deposit, cancellation, and damage-waiver builder for 10 trades with signature block &amp; PDF export.</p>
+      <a class="btn btn-navy" href="./agreement.html?access=SBT-BUNDLE-2026" style="max-width:340px;">Open Service Agreement Builder →</a>
+    </article>
+  </section>
+
+  <div class="foot">Need help? Email <a href="mailto:simplebidtools@gmail.com">simplebidtools@gmail.com</a> · <a href="https://simplebidtools.gumroad.com/" target="_blank" rel="noopener">SimpleBidTools Store</a></div>
+</main>
+
+<div class="modal-bg" id="pinModal" hidden>
+  <div class="modal">
+    <h3>Pin Suite Hub to Home Screen</h3>
+    <p><strong>iPhone (Safari):</strong> Tap Share, then <em>Add to Home Screen</em>.</p>
+    <p><strong>Android (Chrome):</strong> Tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
+    <button class="btn btn-navy" id="closePinBtn" type="button">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BUNDLE_TOKEN = "SBT-BUNDLE-2026";
+  var LICENSE_RE = /^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+  var SHARED_KEY = "sbt_business_profile";
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function isUnlocked() { return !!lsGet("sbt_bundle_unlocked"); }
+  function unlockBundle() { lsSet("sbt_bundle_unlocked", "1"); }
+  function checkAccess() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.has("access")) {
+        var a = (params.get("access") || "").trim().toUpperCase();
+        var ok = a === BUNDLE_TOKEN;
+        if (ok) unlockBundle();
+        params.delete("access");
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        if (ok) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function showApp() { $("gate").hidden = true; $("app").hidden = false; }
+  function showGate() { $("app").hidden = true; $("gate").hidden = false; }
+
+  $("unlockForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var key = ($("licenseKey").value || "").trim().toUpperCase();
+    var msg = $("gateMsg");
+    if (key === BUNDLE_TOKEN || LICENSE_RE.test(key)) {
+      unlockBundle(); msg.textContent = "Suite Unlocked!"; msg.className = "gate-msg ok"; showApp();
+    } else {
+      msg.textContent = "Enter a valid Gumroad key (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX)."; msg.className = "gate-msg err";
+    }
+  });
+  $("tryPreviewBtn").addEventListener("click", showApp);
+  $("pinBtn").addEventListener("click", function () { $("pinModal").hidden = false; });
+  $("closePinBtn").addEventListener("click", function () { $("pinModal").hidden = true; });
+  $("pinModal").addEventListener("click", function (e) { if (e.target === $("pinModal")) $("pinModal").hidden = true; });
+
+  try {
+    var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+    if (sp.business) $("bizName").value = sp.business;
+    if (sp.contact) $("bizContact").value = sp.contact;
+  } catch (e) {}
+  function saveShared() {
+    try {
+      var sp = JSON.parse(lsGet(SHARED_KEY) || "{}");
+      sp.business = $("bizName").value.trim();
+      sp.contact = $("bizContact").value.trim();
+      lsSet(SHARED_KEY, JSON.stringify(sp));
+    } catch (e) {}
+  }
+  $("bizName").addEventListener("input", saveShared);
+  $("bizContact").addEventListener("input", saveShared);
+
+  if (isUnlocked() || checkAccess()) showApp(); else showGate();
+})();
+</script>
+</body>
+</html>
